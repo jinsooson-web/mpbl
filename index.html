@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<link rel="icon" type="image/png" href="logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microalgae Physiology &amp; Biochemistry Lab · KNU</title>
+<meta name="claude:search" content="Draft website for a university microalgae research lab. Visitors browse research themes, members, a searchable publication list, news, recruiting info and contact details. Navy, lime green and sky blue design with a round logo, tabbed single page.">
+<style>
+  :root{
+    --bg:#ffffff; --bg-soft:#f3f9fc; --bg-tint:#eaf6fd; --card:#ffffff;
+    --line:rgba(0,36,84,.12); --text:#0c1f3f; --muted:#56657d;
+    --brand:#0a7fc0; --brand-2:#0098d8; --sky:#00b4f0; --accent:#8cc800; --lime-soft:#eef8d6;
+    --deep:#0b2454; --deep-2:#123a78; --glow:0 18px 44px rgba(0,36,84,.16); --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Pretendard,"Apple SD Gothic Neo",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .draft-bar{background:#fef3c7;color:#92400e;font-size:12.5px;font-weight:700;text-align:center;padding:6px 12px}
+  .guess{display:inline-block;font-size:10.5px;font-weight:800;color:#b45309;background:rgba(245,158,11,.16);border:1px dashed rgba(180,83,9,.5);padding:1px 7px;border-radius:6px;vertical-align:middle;letter-spacing:0;text-transform:none}
+  .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--brand-2);font-weight:800;margin-bottom:10px}
+  h2.section-title{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .section-sub{color:var(--muted);margin-top:10px;max-width:680px}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(11,36,84,.96);backdrop-filter:blur(12px);color:#eef5ff}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:78px;gap:16px}
+  .logo{display:flex;align-items:center;gap:13px;cursor:pointer;font-weight:900;font-size:21px;letter-spacing:-.01em;color:#fff}
+  .logo .mono{width:52px;height:52px;border-radius:50%;background:#fff;padding:3px;display:block}
+  .logo small{display:block;font-size:13px;font-weight:600;color:#cbdaf0;letter-spacing:.01em;line-height:1.3}
+  .nav-links{display:flex;gap:2px}
+  .tab-btn{color:#e3ecf9;font-size:16.5px;font-weight:700;background:none;border:0;cursor:pointer;padding:10px 14px;border-radius:8px;font-family:inherit;transition:.2s;position:relative}
+  .tab-btn:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .tab-btn.active{color:#fff}
+  .tab-btn.active::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:3px;border-radius:2px;background:var(--accent)}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(155deg,var(--deep) 0%,var(--deep-2) 70%,#14508f 100%);color:#eafcff;padding:84px 0 92px}
+  .hero .cell{position:absolute;border-radius:50%;border:1.5px solid rgba(0,180,240,.35);background:radial-gradient(circle at 35% 35%,rgba(140,200,0,.22),rgba(0,180,240,.06) 60%,transparent 70%);animation:drift 14s ease-in-out infinite}
+  .hero .c1{width:220px;height:220px;right:6%;top:-40px}
+  .hero .c2{width:120px;height:120px;right:24%;bottom:20px;animation-delay:-4s}
+  .hero .c3{width:70px;height:70px;right:12%;bottom:70px;animation-delay:-8s}
+  .hero .c4{width:46px;height:46px;left:52%;top:40px;animation-delay:-2s}
+  @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-14px,12px)}}
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center}
+  .hero-logo{width:260px;height:260px;border-radius:50%;background:#fff;padding:18px;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.35)}
+  .hero-logo img{width:100%;height:100%;display:block}
+  .rcard:nth-child(even)::before{background:linear-gradient(90deg,var(--accent),var(--sky))}
+  .rcard:nth-child(even) .ric{background:var(--lime-soft)}
+  .pyear{border-left:4px solid var(--accent);padding-left:10px}
+  .hero .eyebrow{color:#b4dc4a}
+  .hero h1{font-size:clamp(30px,5vw,52px);font-weight:900;letter-spacing:-.03em;line-height:1.08}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#9cd800,#00b4f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{margin-top:18px;font-size:16.5px;color:#cbdaf0;max-width:620px}
+  .hero-ctas{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+  .btn{padding:11px 22px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;border:1px solid transparent;transition:.2s}
+  .btn.solid{background:var(--accent);color:var(--deep)}
+  .btn.solid:hover{background:#a3dc1a}
+  .btn.line{background:transparent;color:#eef5ff;border-color:rgba(238,245,255,.35)}
+  .btn.line:hover{background:rgba(255,255,255,.08)}
+  .stats{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
+  .stat b{display:block;font-size:28px;font-weight:900;color:#fff;line-height:1}
+  .stat span{font-size:12px;color:#a9c3e6;letter-spacing:.06em}
+
+  /* PANELS */
+  .panels{padding:56px 0 90px;min-height:55vh}
+  .panel{display:none;animation:fade .45s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  body.on-home .hero{display:block}
+  body:not(.on-home) .hero{display:none}
+  .page-head{background:var(--bg-tint);border-bottom:1px solid var(--line);padding:40px 0 34px}
+  body.on-home .page-head{display:none}
+
+  /* HOME blocks */
+  .home-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px}
+  .block-title{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--deep);padding-bottom:9px;margin-bottom:6px}
+  .block-title h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .more{background:none;border:0;color:var(--brand-2);font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+  .theme-mini{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:.2s}
+  .theme-mini:hover{padding-left:6px}
+  .theme-mini .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:var(--bg-tint)}
+  .theme-mini h4{font-size:15px;font-weight:800}
+  .theme-mini p{font-size:13px;color:var(--muted)}
+  .hpub{display:block;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:.2s}
+  .hpub:hover{padding-left:6px}
+  .hpub .pt{font-weight:700;font-size:14.5px;line-height:1.5}
+  .hpub .pm{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .hpub .pm i.j{color:var(--brand-2);font-weight:700}
+  .hpub .yr{display:inline-block;font-size:10.5px;font-weight:800;color:#4d7000;background:var(--lime-soft);padding:2px 8px;border-radius:5px;margin-right:7px}
+  .news-row{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .news-row .d{color:var(--brand);font-weight:800;font-size:12.5px}
+  .n-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:5px;margin-right:7px;vertical-align:middle;text-transform:uppercase;background:var(--bg-tint);color:var(--brand)}
+  .n-tag.talk{background:rgba(0,180,240,.14);color:#006a9e}
+  .n-tag.member{background:var(--lime-soft);color:#4d7000}
+
+  /* RESEARCH */
+  .r-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+  .rcard{position:relative;padding:30px 28px 26px;border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:.3s}
+  .rcard:hover{transform:translateY(-4px);box-shadow:var(--glow)}
+  .rcard::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--sky),var(--accent))}
+  .rcard .rtop{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .rcard .ric{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:25px;background:var(--bg-tint)}
+  .rcard .rabbr{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--brand-2)}
+  .rcard h4{font-size:19px;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+  .rcard p{font-size:14.5px;color:#2b4650;line-height:1.8}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tags span{font-size:11.5px;font-weight:700;color:var(--brand);background:var(--bg-soft);border:1px solid var(--line);padding:3px 10px;border-radius:6px}
+
+  .r-group{display:flex;align-items:center;gap:16px;font-size:clamp(26px,3.6vw,36px);font-weight:900;letter-spacing:-.02em;color:var(--deep);margin:48px 0 6px;padding-bottom:14px;border-bottom:3px solid var(--deep)}
+  .r-group:first-of-type{margin-top:30px}
+  .r-group .rg-dot{width:14px;height:14px;border-radius:50%;background:var(--accent);flex:none}
+  .r-group.env .rg-dot{background:var(--sky)}
+  .r-group.plant .rg-dot{background:linear-gradient(135deg,var(--accent),var(--sky))}
+  .r-group small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:auto}
+  .r-list{display:flex;flex-direction:column}
+  .ritem{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:34px 0;border-bottom:1px solid var(--line)}
+  .ritem:last-child{border-bottom:0}
+  .rside{display:flex;flex-direction:column;gap:12px}
+  .rside .rabbr{font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--brand-2)}
+  .rside .ric{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--bg-tint)}
+  .ritem:nth-child(even) .ric{background:var(--lime-soft)}
+  .ritem h4{font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-.01em;margin-bottom:12px}
+  .ritem p{font-size:15.5px;color:#2b3f5c;line-height:1.85;margin-bottom:12px;max-width:760px}
+  @media(max-width:860px){.ritem{grid-template-columns:1fr;gap:12px;padding:26px 0}.rside{flex-direction:row;align-items:center}}
+
+  /* MEMBERS */
+  .mem-group{display:flex;align-items:center;gap:14px;font-size:clamp(22px,3vw,28px);font-weight:900;letter-spacing:-.02em;color:var(--deep);margin:52px 0 18px}
+  .mem-group::before{content:"";width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--sky));flex:none}
+  .mem-group::after{content:"";flex:1;height:2px;background:var(--deep);opacity:.85}
+  .mem-group:first-of-type{margin-top:26px}
+  .pi-card{display:grid;grid-template-columns:170px minmax(0,1fr);gap:32px;padding:30px;border-radius:20px;background:linear-gradient(135deg,var(--bg-tint),#fff);border:1px solid var(--line)}
+  .avatar{border-radius:18px;overflow:hidden;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--deep-2),var(--sky))}
+  .pi-card .avatar{width:170px;height:200px;font-size:44px}
+  .pi-card h3{font-size:30px;font-weight:900;letter-spacing:-.02em}
+  .pi-card .ko{font-size:15px;color:var(--muted);font-weight:600;margin-left:8px}
+  .pi-card .role{color:var(--brand);font-weight:800;font-size:18px;margin-top:6px}
+  .edu{margin-top:14px;list-style:none}
+  .edu li{font-size:15.5px;padding:6px 0;color:#34445e;display:flex;gap:12px}
+  .edu .yr{color:var(--brand);font-weight:800;min-width:44px}
+  .mem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+  .mcard{display:grid;grid-template-columns:170px minmax(0,1fr);gap:28px;align-items:start;padding:28px 24px;border-bottom:1px solid var(--line);transition:.25s}
+  .mcard:nth-child(4n+1),.mcard:nth-child(4n+2){background:var(--bg-soft)}
+  .mcard:hover .avatar{transform:translateY(-3px)}
+  .mcard .avatar{width:170px;height:220px;border-radius:16px;font-size:36px;box-shadow:0 10px 24px rgba(0,36,84,.14);transition:.25s}
+  .pi-card .avatar img{width:100%;height:100%;object-fit:cover}
+  .mcard .avatar img{width:100%;height:100%;object-fit:cover}
+  .mname{font-weight:900;font-size:24px;letter-spacing:-.01em;color:var(--deep)}
+  .mname .ko{font-size:14px;color:var(--muted);font-weight:600;margin-left:6px}
+  .mrole{font-weight:800;font-size:21px;margin-top:10px;background:linear-gradient(90deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+  .mdesc{color:#34445e;font-size:16px;line-height:1.7;margin-top:10px;font-weight:600}
+  .mdesc a.hp-btn{display:inline-block;margin-top:10px;padding:7px 16px;border-radius:999px;background:linear-gradient(135deg,#5a9e00,#8cc800);color:#fff;font-weight:800;font-size:14.5px;box-shadow:0 6px 16px rgba(110,170,0,.35);transition:.2s}
+  .mdesc a.hp-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(110,170,0,.45)}
+  .marea{font-size:15px;color:var(--brand);font-style:italic;margin-top:10px;font-weight:700}
+  .mdesc a{color:var(--brand-2);font-weight:700}
+
+  .cv-cols{display:grid;grid-template-columns:1fr;gap:18px;margin-top:16px}
+  .pi-cv{grid-column:1/-1;margin-top:0;padding-top:20px;border-top:1px solid var(--line)}
+  @media(min-width:1100px){.cv-cols .edu li{white-space:nowrap}}
+  .cv-h{font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-2)}
+  .cv-cols .edu{margin-top:6px}
+  .cv-cols .edu li{align-items:flex-start;line-height:1.5}
+  .cv-cols .edu .yr{min-width:86px;font-size:14px}
+  @media(max-width:860px){.cv-cols{grid-template-columns:1fr;text-align:left}.pi-card .edu li{justify-content:flex-start}}
+
+  /* PUBLICATIONS */
+  .pub-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px}
+  .pub-tools input{flex:1;min-width:220px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);font-family:inherit;font-size:14px;outline:none}
+  .pub-tools input:focus{border-color:var(--brand-2)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;font-family:inherit}
+  .chip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+  .pub-count{font-size:13px;color:var(--muted);margin-top:14px}
+  .pyear{font-size:20px;font-weight:900;color:var(--brand);margin:30px 0 6px}
+  .pub{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .pub .no{font-size:12px;font-weight:800;color:#9bb3ba;padding-top:2px}
+  .pub .pt{font-weight:700;font-size:14.5px;line-height:1.5}
+  .pub .pm{font-size:13px;color:var(--muted);margin-top:3px}
+  .pub .pm i.j{font-style:italic;color:var(--brand-2);font-weight:700}
+
+  /* JOIN */
+  .join-box{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:28px}
+  .jcard{padding:28px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+  .jcard h4{font-size:17px;font-weight:800;margin-bottom:12px}
+  .jcard ul{list-style:none}
+  .jcard li{padding:8px 0 8px 26px;position:relative;font-size:14.5px;border-bottom:1px dashed var(--line)}
+  .jcard li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
+  .jcard.dark{background:var(--deep);color:#eef5ff;border-color:var(--deep)}
+  .jcard.dark li{border-color:rgba(255,255,255,.14)}
+  .jcard code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:rgba(255,255,255,.12);padding:3px 7px;border-radius:6px}
+  .jcard .mail{display:inline-block;margin-top:16px}
+
+  /* CONTACT */
+  .contact-box{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+  .info-row{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+  .info-row .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--bg-tint)}
+  .info-row .lbl{font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .info-row .val{font-weight:700;font-size:15px}
+  .map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:280px;background:var(--bg-tint)}
+  .map iframe{width:100%;height:100%;min-height:280px;border:0}
+
+  footer{background:var(--deep);color:#a9c3e6;font-size:13px;padding:30px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  @media(max-width:860px){
+    .home-grid,.r-grid,.join-box,.contact-box{grid-template-columns:1fr}
+    .mem-grid{grid-template-columns:1fr}
+    .mcard:nth-child(n){background:none}.mcard:nth-child(odd){background:var(--bg-soft)}
+    .mcard{grid-template-columns:130px minmax(0,1fr);gap:18px}
+    .mcard .avatar{width:130px;height:170px}
+    .pi-card{grid-template-columns:1fr;justify-items:center;text-align:center}
+    .edu li{justify-content:center}
+    .hero .c1{opacity:.4}
+    .hero-inner{grid-template-columns:1fr}
+    .hero-logo{width:150px;height:150px;padding:10px;order:-1}
+  }
+  @media(max-width:1100px){.nav-links{display:none}.burger{display:block}.nav-links.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;background:var(--deep);padding:14px}.tab-btn{text-align:left}}
+</style>
+</head>
+<body class="on-home">
+<div class="draft-bar">초안 미리보기 · <span class="guess">추정</span> 표시는 확인이 필요한 내용입니다</div>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="logo" data-tab="home"><img class="mono" src="logo.png" alt="MPBL logo"><div>MPBL<small>Microalgae Physiology &amp; Biochemistry Lab</small></div></div>
+    <nav class="nav-links" id="menu">
+      <button class="tab-btn active" data-tab="home">Home</button>
+      <button class="tab-btn" data-tab="research">Research</button>
+      <button class="tab-btn" data-tab="members">Members</button>
+      <button class="tab-btn" data-tab="publications">Publications</button>
+      <button class="tab-btn" data-tab="news">News</button>
+      <button class="tab-btn" data-tab="join">Join Us</button>
+      <button class="tab-btn" data-tab="contact">Contact</button>
+    </nav>
+    <button class="burger" id="burger" aria-label="menu">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="cell c1"></div><div class="cell c2"></div><div class="cell c3"></div><div class="cell c4"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Dept. of Biology · Kyungpook National University</div>
+      <h1>Microalgae <em>Physiology</em><br>&amp; <em>Biochemistry</em> Lab</h1>
+      <p class="lead">We harness diverse microbes, from prokaryotes such as bacteria and cyanobacteria to eukaryotes such as microalgae and fungi, to meet the agricultural and environmental challenges of a changing future.</p>
+      <div class="hero-ctas">
+        <button class="btn solid" data-tab="research">Explore Research</button>
+        <button class="btn line" data-tab="join">Join the Lab</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stat-pubs">0</b><span>PUBLICATIONS</span></div>
+        <div class="stat"><b>8</b><span>RESEARCH THEMES</span></div>
+        <div class="stat"><b>9</b><span>LAB MEMBERS</span></div>
+      </div>
+    </div>
+    <div class="hero-logo"><img src="logo.png" alt="MPBL logo"></div>
+  </div>
+</section>
+
+<div class="page-head"><div class="wrap"><div class="eyebrow" id="ph-eyebrow"></div><h2 class="section-title" id="ph-title"></h2></div></div>
+
+<div class="panels">
+  <div class="wrap">
+
+    <!-- HOME -->
+    <section class="panel active" id="home">
+      <div class="home-grid">
+        <div>
+          <div class="block-title"><h3>Recent Publications</h3><button class="more" data-tab="publications">All publications →</button></div>
+          <div id="home-pubs"></div>
+        </div>
+        <div>
+          <div class="block-title"><h3>News</h3><button class="more" data-tab="news">View all →</button></div>
+          <div id="home-news"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="panel" id="research" data-eyebrow="Research" data-title="Research Themes">
+      <p class="section-sub">We harness diverse microbes, from prokaryotes such as bacteria and cyanobacteria to eukaryotes such as microalgae and fungi, to meet the agricultural and environmental challenges of a changing future.</p>
+      <h3 class="r-group"><span class="rg-dot"></span>Algal Research</h3>
+      <div class="r-list">
+        <article class="ritem">
+          <div class="rside"><div class="rabbr">OPGs</div><div class="ric">🟢</div></div>
+          <div><h4>Oxygenic Photogranules</h4>
+          <p>Oxygenic photogranules are self-assembled aggregates of microalgae and bacteria. They settle well, adsorb pollutants onto extracellular polymeric substances, and supply oxygen through photosynthesis. We apply them to wastewater treatment, especially the removal of persistent PPCPs and the treatment of ROS-concentrated wastewater, and recover renewable energy from the granule biomass.</p>
+          <div class="tags"><span>Algal-bacterial granules</span><span>Wastewater treatment</span><span>PPCPs</span><span>Energy recovery</span></div></div>
+        </article>
+        <article class="ritem">
+          <div class="rside"><div class="rabbr">MadCAP · BLUE CARBON</div><div class="ric">🌊</div></div>
+          <div><h4>Algal Carbon Capture: Biomineralization and Blue Carbon</h4>
+          <p>Algae offer two complementary routes to lock away atmospheric CO₂. In MadCAP (Microalgae-driven Calcium carbonate And biomass Production), marine and freshwater microalgae drive calcium carbonate precipitation alongside biomass growth, and the resulting carbonate can serve as a sustainable material for eco-friendly construction, carbon storage, and functional bioproducts.</p>
+          <p>In our blue carbon research, we use diverse algal resources to capture and store CO₂ and trace carbon pathways within algal systems to understand sequestration dynamics, while converting the biomass into energy and high-value products.</p>
+          <div class="tags"><span>CO₂ mitigation</span><span>Biomineralization</span><span>CaCO₃</span><span>Carbon tracing</span></div></div>
+        </article>
+        <article class="ritem">
+          <div class="rside"><div class="rabbr">ALGAE TO INSECTS</div><div class="ric">🦗</div></div>
+          <div><h4>Upcycling Algal Waste Biomass into Edible Insects</h4>
+          <p><i>Spirulina</i> is produced in growing volumes to meet the demand for phycocyanin, a natural blue pigment, but the biomass left after pigment extraction remains a disposal problem. Because this residue is rich in protein, we use it as feed for the mealworm <i>Tenebrio molitor</i> and the two-spotted cricket <i>Gryllus bimaculatus</i>.</p>
+          <p>Our goal is to turn algal waste into high-protein edible insects and to develop edible insects that carry new, de novo useful compounds derived from their algal diet. <span class="guess">추정</span></p>
+          <div class="tags"><span><i>Spirulina</i></span><span>Phycocyanin residue</span><span>Insect feed</span><span>Edible insects</span><span>Circular bioeconomy</span></div></div>
+        </article>
+        <article class="ritem">
+          <div class="rside"><div class="rabbr">HAB CONTROL</div><div class="ric">🧪</div></div>
+          <div><h4>Biomass Valorization and Microcystin Removal</h4>
+          <p>We harvest bloom-forming cyanobacteria, mainly <i>Microcystis</i> spp., to remove microcystins that threaten ecosystems and public health, and convert the harvested biomass into renewable energy carriers. This approach supports both harmful algal bloom management and bioenergy production.</p>
+          <div class="tags"><span><i>Microcystis</i></span><span>Microcystin</span><span>Anaerobic digestion</span><span>Bioenergy</span></div></div>
+        </article>
+      </div>
+      <h3 class="r-group env"><span class="rg-dot"></span>Environmental Research</h3>
+      <div class="r-list">
+        <article class="ritem">
+          <div class="rside"><div class="rabbr">PLASTIC DEGRADATION</div><div class="ric">♻️</div></div>
+          <div><h4>Microbial Enzymes for Degrading Plastics and Bioplastics</h4>
+          <p>A plastic product takes about five seconds to make, is used for five minutes, and can take five hundred years to break down. Bioplastics were developed as an alternative, but they too degrade only under specific conditions. Microbes carry enzymes that can break down such non-degradable materials, yet this research is still at an early stage.</p>
+          <p>Through microbiome analysis, transcriptomics, and heterologous expression, we discover microbial enzymes that degrade conventional plastics such as polyethylene (PE) and polystyrene (PS), and bioplastics such as PBAT, PLA, and PCL.</p>
+          <div class="tags"><span>PE</span><span>PS</span><span>PBAT</span><span>PLA</span><span>PCL</span><span>Microbiome</span><span>Transcriptomics</span><span>Heterologous expression</span></div></div>
+        </article>
+        <article class="ritem">
+          <div class="rside"><div class="rabbr">NEW SPECIES</div><div class="ric">🔬</div></div>
+          <div><h4>Discovery of Novel Microbial Resources</h4>
+          <p>Only a small fraction of the microbes on Earth has been described, and each unrecorded species is a potential source of new enzymes, metabolites, and ecological functions. We isolate bacteria and fungi from unique and extreme habitats, including oceanic islands such as Dokdo and Jeju, coastal dunes, wetlands, and polar regions, and identify and report novel species through polyphasic taxonomy that combines genomic, phylogenetic, morphological, and physiological analyses.</p>
+          <p>These efforts expand the catalogue of biodiversity, secure national biological resources, and provide strains that can be developed for agricultural, environmental, and industrial use.</p>
+          <div class="tags"><span>Novel bacteria</span><span>Novel fungi</span><span>Polyphasic taxonomy</span><span>Biological resources</span></div></div>
+        </article>
+      </div>
+      <h3 class="r-group plant"><span class="rg-dot"></span>Plant Research</h3>
+      <div class="r-list">
+        <article class="ritem">
+          <div class="rside"><div class="rabbr">PLANT–MICROBE</div><div class="ric">🌱</div></div>
+          <div><h4>Plant–Microbe Interactions under Stress</h4>
+          <p>Because plants cannot move, they rely on interactions with the microbes around them to survive. As global warming accelerates, plants face increasingly frequent and severe abiotic and biotic stresses. Under such stress, plants send out a "cry for help" and recruit beneficial microbes from their surroundings. These recruited microbes induce systemic resistance in the plant and strengthen its immunity against a wide range of stresses.</p>
+          <p>We study plant–microbe interactions across diverse stress environments and discover beneficial microbial resources that help crops withstand a changing climate.</p>
+          <div class="tags"><span>Cry for help</span><span>Induced systemic resistance</span><span>Rhizosphere</span><span>Abiotic and biotic stress</span><span>Beneficial microbes</span></div></div>
+        </article>
+        <article class="ritem">
+          <div class="rside"><div class="rabbr">CONSERVATION</div><div class="ric">🌲</div></div>
+          <div><h4>Microbial Restoration of Endangered Plants</h4>
+          <p>The Korean fir (<i>Abies koreana</i>) is a conifer endemic to Korea that grows naturally on the high mountains of Jirisan and Hallasan. Its populations have been declining rapidly as the climate warms, and it is now listed as an endangered species.</p>
+          <p>We compare the root-associated fungal and bacterial communities of living and dead trees and examine how they relate to soil properties and topography in native habitats. Building on these findings, we aim to discover beneficial microbes that support the survival and regeneration of the Korean fir and to develop microbe-based strategies for restoring endangered plants.</p>
+          <div class="tags"><span><i>Abies koreana</i></span><span>Endemic species</span><span>Rhizosphere fungi</span><span>Microbial restoration</span></div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MEMBERS -->
+    <section class="panel" id="members" data-eyebrow="People" data-title="Members">
+      <div class="mem-group">Principal Investigator</div>
+      <div class="pi-card">
+        <div class="avatar"><img src="members-ji-won-hong.jpg" alt="Ji Won Hong" onerror="this.remove();this.parentNode.textContent='JWH'"></div>
+        <div>
+          <h3>Ji Won Hong, Ph.D.</h3>
+          <div class="role">Associate Professor · Department of Biology, Kyungpook National University</div>
+<p class="mdesc" style="margin-top:10px">✉️ <a href="mailto:jwhong@knu.ac.kr">jwhong@knu.ac.kr</a></p>
+        </div>
+          <div class="cv-cols pi-cv">
+          <div><div class="cv-h">Experience</div>
+          <ul class="edu">
+            <li><span class="yr">2020–now</span>Assistant / Associate Professor, Department of Biology, Kyungpook National University</li>
+            <li><span class="yr">2016–2020</span>Senior Researcher, Taxonomy Division, National Marine Biodiversity Institute of Korea (MABIK)</li>
+            <li><span class="yr">2009–2016</span>Postdoctoral Researcher / Research Invited Professor, Advanced Bio-resource Research Center, Kyungpook National University</li>
+          </ul></div>
+          <div><div class="cv-h">Education</div>
+          <ul class="edu">
+            <li><span class="yr">2009</span>Ph.D., Life Sciences, University of Dundee, UK</li>
+            <li><span class="yr">2004</span>M.Sc., Applied Biological Chemistry, Konkuk University</li>
+            <li><span class="yr">2001</span>B.Agr., Agricultural Chemistry, Konkuk University</li>
+          </ul></div>
+          </div>
+                </div>
+
+      <div class="mem-group">Researchers</div>
+      <div class="mem-grid">
+        <div class="mcard"><div class="avatar"><img src="members-jinsoo-son.jpg" alt="Jin-Soo Son" onerror="this.remove();this.parentNode.textContent='JS'"></div><div><div class="mname">Jin-Soo Son, Ph.D.</div><div class="mrole">Research Invited Professor</div><div class="mdesc">Ph.D., Life Sciences, KNU (2022)<br>Postdoc, KRIBB (2022–2026)<br><a class="hp-btn" href="https://jinsooson.github.io" target="_blank" rel="noopener">Homepage ↗</a></div><div class="marea">Research areas · Plant–microbe interactions, insect-mediated plastic biooxidation</div></div></div>
+      </div>
+
+      <div class="mem-group">Graduate Students</div>
+      <div class="mem-grid">
+        <div class="mcard"><div class="avatar">CW</div><div><div class="mname">Chan-woo Jung</div><div class="mrole">Ph.D. Student</div><div class="mdesc">M.Sc., Industrial Engineering, KNU (2012)<br>Deputy Manager, K-water</div></div></div>
+        <div class="mcard"><div class="avatar">TW</div><div><div class="mname">Tae-won Kwak</div><div class="mrole">Ph.D. Student</div><div class="mdesc">M.Sc., Life Sciences, KNU (2009)<br>Senior Researcher, Gyeongbuk Technopark</div></div></div>
+        <div class="mcard"><div class="avatar">YK</div><div><div class="mname">Yein Kim</div><div class="mrole">Ph.D. Student</div><div class="mdesc">M.Sc., Microbiology, Dankook University (2026)</div></div></div>
+        <div class="mcard"><div class="avatar">SB</div><div><div class="mname">Subeen Ahn</div><div class="mrole">M.S. Student</div><div class="mdesc">B.Sc., Plant &amp; Food Engineering, Sangmyung University (2025)</div></div></div>
+      </div>
+
+      <div class="mem-group">Undergraduate Researchers</div>
+      <div class="mem-grid">
+        <div class="mcard"><div class="avatar">GH</div><div><div class="mname">Gyo-hyeok Geum</div><div class="mrole">Undergraduate Researcher</div></div></div>
+        <div class="mcard"><div class="avatar">SA</div><div><div class="mname">Suan Jung</div><div class="mrole">Undergraduate Researcher</div></div></div>
+        <div class="mcard"><div class="avatar">DJ</div><div><div class="mname">Dongjin Hong</div><div class="mrole">Undergraduate Researcher</div></div></div>
+      </div>
+
+      <div class="mem-group">Alumni</div>
+      <div class="mem-grid">
+        <div class="mcard"><div class="avatar">ES</div><div><div class="mname">Eun-su Jo</div><div class="mrole">M.Sc. (2024)</div><div class="mdesc">Researcher, Daesung Environment &amp; Energy Co., Ltd.</div></div></div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section class="panel" id="publications" data-eyebrow="Output" data-title="Publications">
+      <div class="pub-tools">
+        <input id="pub-q" type="search" placeholder="Search title, author, journal, species…">
+        <div class="chips" id="pub-chips"></div>
+      </div>
+      <div class="pub-count" id="pub-count"></div>
+      <div id="pub-list"></div>
+    </section>
+
+    <!-- NEWS -->
+    <section class="panel" id="news" data-eyebrow="Latest" data-title="News">
+            <div id="news-list" style="margin-top:18px"></div>
+    </section>
+
+    <!-- JOIN -->
+    <section class="panel" id="join" data-eyebrow="Opportunities" data-title="Join Us">
+      <p class="section-sub">We are looking for creative, passionate, and dedicated future scientists who are curious about the natural world through the lens of microbes.</p>
+      <div class="join-box">
+        <div class="jcard">
+          <h4>What we offer</h4>
+          <ul>
+            <li>Tuition support for graduate students</li>
+            <li>Stipend based on participation and project involvement</li>
+            <li>Collaboration with domestic and international partners</li>
+            <li>Hands-on research in microalgae cultivation, biochemistry, and environmental biotechnology</li>
+          </ul>
+        </div>
+        <div class="jcard dark">
+          <h4>How to apply</h4>
+          <ul>
+            <li>CV</li>
+            <li>Transcript</li>
+            <li>Research interest statement (1 page max)</li>
+          </ul>
+          <p style="margin-top:14px;font-size:13.5px">Subject line<br><code>[MPBL Application] Your Name – UG/MS/PhD</code></p>
+          <a class="btn solid mail" href="mailto:jwhong@knu.ac.kr?subject=%5BMPBL%20Application%5D%20">Email jwhong@knu.ac.kr</a>
+          <p style="margin-top:12px;font-size:12.5px;color:#a9c3e6">Applications are reviewed on a rolling basis.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="panel" id="contact" data-eyebrow="Get in Touch" data-title="Contact">
+      <div class="contact-box">
+        <div>
+          <div class="info-row"><div class="ic">✉️</div><div><div class="lbl">Email</div><div class="val"><a href="mailto:jwhong@knu.ac.kr">jwhong@knu.ac.kr</a></div></div></div>
+          <div class="info-row"><div class="ic">☎️</div><div><div class="lbl">Phone</div><div class="val">053-950-4578</div></div></div>
+          <div class="info-row"><div class="ic">🏛️</div><div><div class="lbl">Affiliation</div><div class="val">Department of Biology, Kyungpook National University</div></div></div>
+          <div class="info-row"><div class="ic">📍</div><div><div class="lbl">Address</div><div class="val">R217, Biology Building, Kyungpook National University<br><span style="font-weight:500;color:var(--muted);font-size:13px">80 Daehak-ro, Buk-gu, Daegu 41566, Korea</span></div></div></div>
+        </div>
+        <div class="map"><iframe loading="lazy" title="map" src="https://www.google.com/maps?q=Kyungpook+National+University+Daegu&output=embed"></iframe></div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<footer><div class="wrap"><div>© 2026 Microalgae Physiology &amp; Biochemistry Lab, Kyungpook National University</div><div>R217, Biology Building, 80 Daehak-ro, Buk-gu, Daegu 41566</div></div></footer>
+<script>
+const PUBS=[
+{
+"y": "2026",
+"a": "Jo et al.",
+"t": "Integrative taxonomic characterization and biotechnological potential of the Korean strain <i>Desmodesmus intermedius</i> DIGS25",
+"j": "Ocean Polar Res.",
+"v": "48:1–16"
+},
+{
+"y": "2026",
+"a": "Park & Hong",
+"t": "Proposed amendment to the official water quality testing standards to improve the accuracy of public statistics during the climate crisis: focus on discrimination of dead <i>Pediastrum</i> cells",
+"j": "J. Environ. Sci. Int.",
+"v": "35:981–993"
+},
+{
+"y": "2026",
+"a": "Do et al.",
+"t": "Substrate-driven microbial dynamics and digestate traits in microalgal co-digestion",
+"j": "Waste Biomass Valor.",
+"v": "17:6567–6586"
+},
+{
+"y": "2026",
+"a": "Park et al.",
+"t": "Variation in culturable rhizosphere fungal communities of <i>Abies koreana</i> in Mt. Jiri, Korea, in relation to topographic and physicochemical soil properties",
+"j": "Mycobiology",
+"v": "54:493–504"
+},
+{
+"y": "2026",
+"a": "Kim et al.",
+"t": "Three unreported fungi isolated from the rhizosphere of <i>Abies koreana</i> on Mount Deogyu",
+"j": "Kor. J. Mycol.",
+"v": "54:65–76"
+},
+{
+"y": "2025",
+"a": "Cho et al.",
+"t": "<i>Mychonastes homosphaera</i> MHSC24 isolated from brackish waters of Korea: taxonomic, physiological, and biochemical characterization",
+"j": "Microorganisms",
+"v": "13:2322"
+},
+{
+"y": "2025",
+"a": "You et al.",
+"t": "Fungal and bacterial community dynamics in the rhizosphere and rhizoplane of <i>Diabelia spathulata</i> in relation to soil properties",
+"j": "Mycobiology",
+"v": "53:605–619"
+},
+{
+"y": "2025",
+"a": "Park et al.",
+"t": "Fungal endophyte from lithophytic plants native to basalt coastal dunes in Gimnyeong and Woljeong, Jeju Islands, Korea",
+"j": "Mycobiology",
+"v": "53:355–366"
+},
+{
+"y": "2025",
+"a": "Do et al.",
+"t": "Microalgae-mediated green synthesis of silver nanoparticles: a sustainable approach using extracellular polymeric substances from <i>Graesiella emersonii</i> KNUA204",
+"j": "Front. Microbiol.",
+"v": "16:1589285"
+},
+{
+"y": "2025",
+"a": "Macreadie et al.",
+"t": "A critical analysis of marine carbon sequestration opportunities in South Korea",
+"j": "PLOS Clim.",
+"v": "4:e0000591"
+},
+{
+"y": "2024",
+"a": "Park et al.",
+"t": "Potential of freshwater cyanobacterial harmful algal bloom biomass for biomethane production via anaerobic digestion",
+"j": "Microbiol. Biotechnol. Lett.",
+"v": "52:343–357"
+},
+{
+"y": "2024",
+"a": "Jo et al.",
+"t": "Taxonomical, physiological, and biochemical characteristics of <i>Dunaliella salina</i> DSTA20 from hypersaline environments of Taean salt pond, Republic of Korea",
+"j": "Microorganisms",
+"v": "12:2467"
+},
+{
+"y": "2024",
+"a": "Kang et al.",
+"t": "Taxonomic, physiological, and biochemical characterization of <i>Asterarcys quadricellularis</i> AQYS21 as a promising sustainable feedstock for biofuels and ω-3 fatty acids",
+"j": "Plants",
+"v": "13:3008"
+},
+{
+"y": "2024",
+"a": "Cho et al.",
+"t": "Enhancing landfill gas bio-desulfurization: operational insights and microbial dynamics from the Daegu Bangcheon-ri Sanitary Landfill",
+"j": "Front. Environ. Sci.",
+"v": "12:1421510"
+},
+{
+"y": "2024",
+"a": "Yeo et al.",
+"t": "<i>Sargassum horneri</i> drift as a soil amendment for soybean (<i>Glycine max</i> (L.) Merr.) and its effects on microbiome composition",
+"j": "J. Appl. Phycol.",
+"v": "36:2237–2253"
+},
+{
+"y": "2024",
+"a": "Park et al.",
+"t": "Distribution and diversity of rhizosphere bacteria of mixed halophytes vegetation native to the Goraebul sand dune, Korea: approaches to coastal dune conservation",
+"j": "J. Mar. Biosci. Biotechnol.",
+"v": "16:1–18"
+},
+{
+"y": "2024",
+"a": "Fomina et al.",
+"t": "Application of natural fungi in bioconversion of lignocellulosic waste to second-generation ethanol",
+"j": "Biosyst. Divers.",
+"v": "32:49–59"
+},
+{
+"y": "2024",
+"a": "You et al.",
+"t": "Fungal microbiome of alive and dead Korean fir in its native habitats",
+"j": "Mycobiology",
+"v": "52:68–84"
+},
+{
+"y": "2023",
+"a": "You et al.",
+"t": "Unrecorded fungi isolated from rhizosphere soil of <i>Fallopia sachalinensis</i> in Dokdo Islands",
+"j": "Kor. J. Mycol.",
+"v": "51:251–257"
+},
+{
+"y": "2023",
+"a": "Kim et al.",
+"t": "Enhancing carotenoid production and exploring the potential use of microalga <i>Desmodesmus</i> cf. <i>pleiomorphus</i> DSHM22 as a biodiesel feedstock through photoheterotrophic cultivation",
+"j": "Biomass Bioenergy",
+"v": "177:106939"
+},
+{
+"y": "2023",
+"a": "Park et al.",
+"t": "Root-layer fungi native to four volcanic topographies in conserved ocean islands: another clue to facilitate access to newer natural microbial resources in the extreme terrains",
+"j": "Sustainability",
+"v": "15:12824"
+},
+{
+"y": "2022",
+"a": "Do et al.",
+"t": "Enhancement of carbamazepine removal rate using <i>Tetradesmus obliquus</i> KNUA061 and NaOCl and utilization of the resulting biomass",
+"j": "Front. Energy Res.",
+"v": "10:1004613"
+},
+{
+"y": "2022",
+"a": "Kang et al.",
+"t": "Taxonomic and biochemical characterization of microalga <i>Graesiella emersonii</i> GEGS21 for its potential to become feedstock for biofuels and bioproducts",
+"j": "Energies",
+"v": "15:8725"
+},
+{
+"y": "2022",
+"a": "Fomina et al.",
+"t": "Fungal transformation of mineral substrata of biodeteriorated medieval murals in Saint Sophia's Cathedral, Kyiv, Ukraine",
+"j": "Int. Biodeterior. Biodegrad.",
+"v": "175:105486"
+},
+{
+"y": "2022",
+"a": "Cho et al.",
+"t": "Fungal load of groundwater systems in geographically segregated islands: a step forward in fungal control",
+"j": "Mycobiology",
+"v": "50:345–356"
+},
+{
+"y": "2022",
+"a": "Park et al.",
+"t": "Worker protection scenarios for general analytical testing facility under several infection propagation risks: scoping review, epidemiological model and ISO 31000",
+"j": "Int. J. Environ. Health Res.",
+"v": "19:12001"
+},
+{
+"y": "2022",
+"a": "Yoon et al.",
+"t": "Blue carbon resources in the East Sea of Korea and their values and potential applications",
+"j": "J. Life Sci.",
+"v": "32:579–587"
+},
+{
+"y": "2021",
+"a": "Park et al.",
+"t": "Geographical isolation and root-associated fungi in the marine terrains: a step toward establishing a strategy for acquiring unique microbial resources",
+"j": "Mycobiology",
+"v": "49:235–248"
+},
+{
+"y": "2021",
+"a": "Do et al.",
+"t": "Biological treatment of reverse osmosis concentrate by microalgae cultivation and utilization of the resulting algal biomass",
+"j": "J. Water Process Eng.",
+"v": "42:102157"
+},
+{
+"y": "2021",
+"a": "Park et al.",
+"t": "Endophytic fungi of emersed halophytes in two ecotones: river delta and tidal flat in Korean Ramsar wetlands",
+"j": "J. Mar. Sci. Eng.",
+"v": "9:430"
+},
+{
+"y": "2021",
+"a": "Park et al.",
+"t": "Rhizoplane and rhizosphere fungal communities of geographically isolated Korean bellflower (<i>Campanula takesimana</i> Nakai)",
+"j": "Biology",
+"v": "10:138"
+},
+{
+"y": "2020",
+"a": "Jo et al.",
+"t": "Isolation, identification, and biochemical characteristics of a cold-tolerant <i>Chlorella vulgaris</i> KNUA007 isolated from King George Island, Antarctica",
+"j": "J. Mar. Sci. Eng.",
+"v": "8:935"
+},
+{
+"y": "2020",
+"a": "Park et al.",
+"t": "Fungal clusters and their uniqueness in geographically segregated wetlands: a step forward to marsh conservation for a wealth of future fungal resources",
+"j": "Mycobiology",
+"v": "48:351–363"
+},
+{
+"y": "2020",
+"a": "Park et al.",
+"t": "Developing internal safety guidelines for food-service franchise businesses: based on franchise operation systems and safety at industrial sites",
+"j": "J. Agri. Life Environ. Sci.",
+"v": "32:127–145"
+},
+{
+"y": "2020",
+"a": "Jo et al.",
+"t": "Assessment of biomass potentials of microalgal communities in open pond raceways using mass cultivation",
+"j": "PeerJ",
+"v": "8:e9418"
+},
+{
+"y": "2020",
+"a": "Jo et al.",
+"t": "Nitrogen deficiency-dependent abiotic stress enhances carotenoids production in an indigenous green microalga <i>Scenedesmus rubescens</i> KNUA042, for use as a potential resource of high value products",
+"j": "Sustainability",
+"v": "12:5445"
+},
+{
+"y": "2020",
+"a": "Jo et al.",
+"t": "First record of a marine microalgal species, <i>Jaagichlorella roystonensis</i> (Trebouxiophyceae) isolated from Jungmun Saekdal Beach, Jeju Island, Korea",
+"j": "Korean J. Environ. Biol.",
+"v": "38:216–221"
+},
+{
+"y": "2020",
+"a": "Jo et al.",
+"t": "Characterization of MABIK microalgae with biotechnological potentials",
+"j": "J. Mar. Biosci. Biotechnol.",
+"v": "12:40–49"
+},
+{
+"y": "2020",
+"a": "Kang et al.",
+"t": "First report of the dinoflagellate genus <i>Effrenium</i> in the East Sea of Korea: morphological, genetic, and fatty acid characteristics",
+"j": "Sustainability",
+"v": "12:3928"
+},
+{
+"y": "2020",
+"a": "Fomina et al.",
+"t": "Effect of depleted uranium on a soil microcosm fungal community and influence of a plant-ectomycorrhizal association",
+"j": "Fungal Biol.",
+"v": "124:289–296"
+},
+{
+"y": "2020",
+"a": "Jo et al.",
+"t": "First record of a marine microalgal species, <i>Micractinium singularis</i> (Trebouxiophyceae) isolated from Janghang Harbor, Korea",
+"j": "Korean J. Environ. Biol.",
+"v": "38:61–70"
+},
+{
+"y": "2020",
+"a": "You et al.",
+"t": "<i>Talaromyces halophytorum</i> sp. nov. isolated from roots of <i>Limonium tetragonum</i> in Korea",
+"j": "Mycobiology",
+"v": "48:133–138"
+},
+{
+"y": "2020",
+"a": "Park et al.",
+"t": "Microbial control measures for soft ice cream in franchise brands: a comparative analysis of microbial analysis and manufacturing practices",
+"j": "Food Sci. Nutr.",
+"v": "8:1583–1595"
+},
+{
+"y": "2020",
+"a": "Jo et al.",
+"t": "Complete chloroplast genome of <i>Micractinium singularis</i> MM0003 (Chlorellaceae, Trebouxiophyceae)",
+"j": "Mitochondrial DNA B",
+"v": "5:839–840"
+},
+{
+"y": "2020",
+"a": "Jo et al.",
+"t": "Complete mitochondrial genome of <i>Micractinium singularis</i> MM0003 (Chlorellaceae, Trebouxiophyceae)",
+"j": "Mitochondrial DNA B",
+"v": "5:837–838"
+},
+{
+"y": "2020",
+"a": "Kim et al.",
+"t": "Complete chloroplast of <i>Micractinium pusillum</i> CCAP 231-1 (Chlorellaceae, Trebouxiophyceae)",
+"j": "Mitochondrial DNA B",
+"v": "1:94–95"
+},
+{
+"y": "2020",
+"a": "Kang et al.",
+"t": "Complete mitochondrial genome of <i>Micractinium pusillum</i> CCAP 231-1 (Chlorellaceae, Trebouxiophyceae)",
+"j": "Mitochondrial DNA B",
+"v": "1:92–93"
+},
+{
+"y": "2019",
+"a": "Kang et al.",
+"t": "First record of a marine microalgal species, <i>Chlorella gloriosa</i> (Trebouxiophyceae) isolated from the Dokdo Islands, Korea",
+"j": "Korean J. Environ. Biol.",
+"v": "37:527–535"
+},
+{
+"y": "2019",
+"a": "Hong et al.",
+"t": "Biotechnological potential of Korean marine microalgal strains and its future prospectives",
+"j": "Ocean Polar Res.",
+"v": "41:289–309"
+},
+{
+"y": "2019",
+"a": "Cho et al.",
+"t": "Monitoring and environmental risk assessment of genetically modified microalgae",
+"j": "J. Mar. Biosci. Biotechnol.",
+"v": "11:52–61"
+},
+{
+"y": "2019",
+"a": "Park et al.",
+"t": "Introduction of highly effective proactive food safety management programs into food distribution channels: for safe food labeling and safe advertisements",
+"j": "J. Food Saf.",
+"v": "e12751"
+},
+{
+"y": "2019",
+"a": "Lutsenko et al.",
+"t": "Xerotolerant strain of <i>Penicillium chrysogenum</i> MF18_10 isolated from the damaged walls of Saint Sophia's Cathedral, Kyiv",
+"j": "Фактори експериментальної еволюції організмів",
+"v": "25:14–19"
+},
+{
+"y": "2019",
+"a": "Park et al.",
+"t": "Microbial risks in food franchise: a step forward in establishing ideal cleaning and disinfection practices in SSOPs",
+"j": "J. Food Saf.",
+"v": "e12606"
+},
+{
+"y": "2019",
+"a": "Park et al.",
+"t": "The Korean food franchise industry diverse development and conceptual definitions of a food safety managing body",
+"j": "J. Food Saf.",
+"v": "e12595"
+},
+{
+"y": "2018",
+"a": "Park et al.",
+"t": "A strategy for securing unique microbial resources: focusing on Dokdo islands-derived microbial resources",
+"j": "Isr. J. Ecol. Evol.",
+"v": "64:1–15"
+},
+{
+"y": "2018",
+"a": "Hong et al.",
+"t": "Characterization of alkane-producing <i>Nostoc</i> sp. isolated from a summer bloom for biofuel potential",
+"j": "J. Biobased Mater.",
+"v": "12:244–251"
+},
+{
+"y": "2018",
+"a": "Kim et al.",
+"t": "Complete mitochondrial genome of <i>Sargassum yezoense</i> (Sargassaceae, Phaeophyceae)",
+"j": "Mitochondrial DNA B",
+"v": "3:424–425"
+},
+{
+"y": "2017",
+"a": "Kim et al.",
+"t": "Characterization of <i>Heterochlorella luteoviridis</i> (Trebouxiaceae, Trebouxiophyceae) isolated from the Port of Jeongja in Ulsan, Korea",
+"j": "J. Mar. Biosci. Biotechnol.",
+"v": "9:22–29"
+},
+{
+"y": "2017",
+"a": "Jang et al.",
+"t": "Description and application of a marine microalga <i>Auxenochlorella protothecoides</i> isolated from Ulleung-do",
+"j": "J. Life Sci.",
+"v": "27:1152–1160"
+},
+{
+"y": "2017",
+"a": "Hong et al.",
+"t": "Microalgal biomass productivity and dominant species transition in a Korean mass cultivation system",
+"j": "Algal Res.",
+"v": "26:365–370"
+},
+{
+"y": "2017",
+"a": "Park et al.",
+"t": "Foodborne infectious diseases mediated by inappropriate infection control in food service businesses and relevant countermeasures in Korea",
+"j": "Osong Public Health Res. Perspect.",
+"v": "8:169–178"
+},
+{
+"y": "2016",
+"a": "Hong et al.",
+"t": "Characterization of a Korean domestic cyanobacterium <i>Limnothrix</i> sp. KNUA012 for biofuel feedstock",
+"j": "J. Life Sci.",
+"v": "26:460–467"
+},
+{
+"y": "2016",
+"a": "Hong et al.",
+"t": "Biochemical composition of a Korean domestic microalga <i>Chlorella vulgaris</i> KNUA027",
+"j": "Biotechnol. Lett.",
+"v": "44:400–407"
+},
+{
+"y": "2016",
+"a": "Fomina et al.",
+"t": "Complex identification of red yeast isolate from gastrointestinal tract of Hucul long-liver (Carpathians, Ukraine)",
+"j": "Мікробіологічний журнал",
+"v": "2–11"
+},
+{
+"y": "2015",
+"a": "Hong et al.",
+"t": "Research and development for algae-based technologies in Korea: a review of algae biofuel production",
+"j": "Photosyn. Res.",
+"v": "123:297–303"
+},
+{
+"y": "2015",
+"a": "Hong et al.",
+"t": "Phylogeny, morphology, and physiology of <i>Micractinium</i> strains isolated from shallow ephemeral freshwater in Antarctica",
+"j": "Phycol. Res.",
+"v": "63:212–218"
+},
+{
+"y": "2015",
+"a": "Hong et al.",
+"t": "Molecular identification of mycorrhizae of <i>Cymbidium kanran</i> (Orchidaceae) on Jeju Island, Korea",
+"j": "Mycobiology",
+"v": "43:475–480"
+},
+{
+"y": "2013",
+"a": "Hong et al.",
+"t": "Isolation of a Korean domestic microalga, <i>Chlamydomonas reinhardtii</i> KNUA021, and analysis of its biotechnological potential",
+"j": "J. Microbiol. Biotechnol.",
+"v": "23:375–381"
+},
+{
+"y": "2013",
+"a": "Chang et al.",
+"t": "Natural production of alkane by an easily harvested freshwater cyanobacterium, <i>Phormidium autumnale</i> KNUA026",
+"j": "Algae",
+"v": "28:93–99"
+},
+{
+"y": "2013",
+"a": "Hong et al.",
+"t": "Isolation and description of a globally distributed cryosphere cyanobacterium from Antarctica",
+"j": "Polar Res.",
+"v": "32:18529"
+},
+{
+"y": "2012",
+"a": "Hong et al.",
+"t": "Isolation and description of a Korean microalga, <i>Asterarcys quadricellulare</i> KNUA020, and analysis of its biotechnological potential",
+"j": "Algae",
+"v": "27:197–203"
+},
+{
+"y": "2011",
+"a": "Yeo et al.",
+"t": "Characterization and comparison of biodiesels made from Korean freshwater algae",
+"j": "Bull. Korean Chem. Soc.",
+"v": "32:2830–2832"
+},
+{
+"y": "2010",
+"a": "Hong et al.",
+"t": "Development and optimization of an 18S rRNA-based oligonucleotide microarray for the fungal order Eurotiales",
+"j": "J. Appl. Microbiol.",
+"v": "108:985–997"
+},
+{
+"y": "2010",
+"a": "Hong et al.",
+"t": "Pyrene degradation and copper and zinc uptake by <i>Fusarium solani</i> and <i>Hypocrea lixii</i> isolated from petrol station soil",
+"j": "J. Appl. Microbiol.",
+"v": "108:2030–2040"
+},
+{
+"y": "2010",
+"a": "Hong et al.",
+"t": "Axenic purification and cultivation of an Arctic cyanobacterium, <i>Nodularia spumigena</i> KNUA005",
+"j": "Algae",
+"v": "25:99–104"
+},
+{
+"y": "2010",
+"a": "Hong et al.",
+"t": "F-RISA fungal clones as potential bioindicators of organic and metal contamination in soil",
+"j": "J. Appl. Microbiol.",
+"v": "109:415–430"
+},
+{
+"y": "2009",
+"a": "Park et al.",
+"t": "Phenol degradation by <i>Fusarium oxysporum</i> GJ4 is affected by toxic catalytic polymerization mediated by copper oxide",
+"j": "Chemosphere",
+"v": "75:765–771"
+}
+]
+;
+const NEWS=[
+  {d:"2026.12.09",tag:"Talk",t:"Suan Jung and Gyo-hyeok Geum presented their undergraduate research"},
+  {d:"2026.11",tag:"Member",t:"Dongjin Hong joined the lab as an undergraduate researcher"},
+  {d:"2026.09",tag:"Member",t:"Yein Kim joined the lab as a Ph.D. student"},
+  {d:"2026.02",tag:"Member",t:"Dr. Jin-Soo Son joined the lab as a Research Invited Professor"},
+  {d:"2026.01",tag:"Member",t:"Suan Jung and Gyo-hyeok Geum joined the lab as undergraduate researchers"},
+  {d:"2026",tag:"Paper",t:"<i>Desmodesmus intermedius</i> DIGS25 characterization published in Ocean and Polar Research"},
+  {d:"2026",tag:"Paper",t:"Microalgal co-digestion study published in Waste and Biomass Valorization"},
+  {d:"2026",tag:"Paper",t:"Water quality testing standards paper on dead <i>Pediastrum</i> cells published in J. Environ. Sci. Int."},
+  {d:"2025.09",tag:"Member",t:"Subeen Ahn joined the lab as an M.S. student"}
+];
+function renderNews(){
+  const row=n=>`<div class="news-row"><div class="d">${n.d}</div><div><span class="n-tag ${n.tag.toLowerCase()}">${n.tag}</span>${n.t}</div></div>`;
+  document.getElementById("news-list").innerHTML=NEWS.map(row).join("");
+  document.getElementById("home-news").innerHTML=NEWS.slice(0,5).map(row).join("");
+}
+let yearSel="All";
+function renderPubs(){
+  const q=document.getElementById("pub-q").value.trim().toLowerCase();
+  const strip=s=>s.replace(/<[^>]+>/g,"").toLowerCase();
+  const list=PUBS.filter(p=>(yearSel==="All"||(yearSel==="≤2019"?+p.y<=2019:p.y===yearSel))&&(!q||strip(p.t+" "+p.a+" "+p.j).includes(q)));
+  let html="",cur="",n=PUBS.length;
+  PUBS.forEach((p,i)=>p.no=n-i);
+  list.forEach(p=>{ if(p.y!==cur){cur=p.y;html+=`<div class="pyear">${p.y}</div>`;}
+    html+=`<div class="pub"><div class="no">${p.no}</div><div><div class="pt">${p.t}</div><div class="pm">${p.a} · <i class="j">${p.j}</i> ${p.v}</div></div></div>`;});
+  document.getElementById("pub-list").innerHTML=html||'<p class="section-sub">No results.</p>';
+  document.getElementById("pub-count").textContent=`${list.length} of ${PUBS.length} papers`;
+}
+function renderChips(){
+  const ys=["All","2026","2025","2024","2023","2022","2021","2020","≤2019"];
+  const c=document.getElementById("pub-chips");
+  c.innerHTML=ys.map(y=>`<button class="chip${y===yearSel?" on":""}" data-y="${y}">${y}</button>`).join("");
+}
+document.getElementById("pub-chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;yearSel=b.dataset.y;renderChips();renderPubs();});
+document.getElementById("pub-q").addEventListener("input",renderPubs);
+document.getElementById("stat-pubs").textContent=PUBS.length;
+document.getElementById("home-pubs").innerHTML=PUBS.slice(0,5).map(p=>`<a class="hpub" data-tab="publications"><div class="pt"><span class="yr">${p.y}</span>${p.t}</div><div class="pm">${p.a} · <i class="j">${p.j}</i> ${p.v}</div></a>`).join("");
+renderNews();renderChips();renderPubs();
+
+const panels=document.querySelectorAll(".panel"),menu=document.getElementById("menu");
+function show(id){
+  panels.forEach(p=>p.classList.toggle("active",p.id===id));
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+  document.body.classList.toggle("on-home",id==="home");
+  const p=document.getElementById(id);
+  document.getElementById("ph-eyebrow").textContent=p.dataset.eyebrow||"";
+  document.getElementById("ph-title").textContent=p.dataset.title||"";
+  menu.classList.remove("open");
+  history.replaceState(null,"","#"+id);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t){e.preventDefault();show(t.dataset.tab);}});
+document.getElementById("burger").addEventListener("click",()=>menu.classList.toggle("open"));
+const h=location.hash.slice(1); if(h&&document.getElementById(h)) show(h);
+</script>
+</body>
+</html>
