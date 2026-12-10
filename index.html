@@ -205,8 +205,10 @@
   .info-row .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--bg-tint)}
   .info-row .lbl{font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
   .info-row .val{font-weight:700;font-size:15px}
-  .map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:280px;background:var(--bg-tint)}
-  .map iframe{width:100%;height:100%;min-height:280px;border:0}
+  .map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:360px;background:var(--bg-tint)}
+  .map-link{display:inline-block;margin-top:12px;font-weight:800;font-size:14.5px;color:var(--brand)}
+  .map-link:hover{text-decoration:underline}
+  .map iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
 
   footer{background:var(--deep);color:#a9c3e6;font-size:13px;padding:30px 0}
   footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -384,22 +386,22 @@
 
       <div class="mem-group">Graduate Students</div>
       <div class="mem-grid">
-        <div class="mcard"><div class="avatar">CW</div><div><div class="mname">Chan-woo Jung</div><div class="mrole">Ph.D. Student</div><div class="mdesc">M.Sc., Industrial Engineering, KNU (2012)<br>Deputy Manager, K-water</div></div></div>
-        <div class="mcard"><div class="avatar">TW</div><div><div class="mname">Tae-won Kwak</div><div class="mrole">Ph.D. Student</div><div class="mdesc">M.Sc., Life Sciences, KNU (2009)<br>Senior Researcher, Gyeongbuk Technopark</div></div></div>
-        <div class="mcard"><div class="avatar">YK</div><div><div class="mname">Yein Kim</div><div class="mrole">Ph.D. Student</div><div class="mdesc">M.Sc., Microbiology, Dankook University (2026)</div></div></div>
-        <div class="mcard"><div class="avatar">SB</div><div><div class="mname">Subeen Ahn</div><div class="mrole">M.S. Student</div><div class="mdesc">B.Sc., Plant &amp; Food Engineering, Sangmyung University (2025)</div></div></div>
+        <div class="mcard"><div class="avatar"><img src="members-yein-kim.jpg" alt="Yein Kim" onerror="this.remove();this.parentNode.textContent='YK'"></div><div><div class="mname">Yein Kim</div><div class="mrole">Ph.D. Student</div><div class="mdesc">M.Sc., Microbiology, Dankook University (2026)</div></div></div>
+        <div class="mcard"><div class="avatar"><img src="members-subeen-ahn.jpg" alt="Su Been Ahn" onerror="this.remove();this.parentNode.textContent='SB'"></div><div><div class="mname">Su Been Ahn</div><div class="mrole">M.S. Student</div><div class="mdesc">B.Sc., Plant &amp; Food Engineering, Sangmyung University (2025)</div></div></div>
+        <div class="mcard"><div class="avatar"><img src="members-chanwoo-jung.jpg" alt="Chan-Woo Jung" onerror="this.remove();this.parentNode.textContent='CW'"></div><div><div class="mname">Chan-Woo Jung</div><div class="mrole">Ph.D. Student</div><div class="mdesc">M.Sc., Industrial Engineering, KNU (2012)<br>Deputy Manager, K-water</div></div></div>
+        <div class="mcard"><div class="avatar">TW</div><div><div class="mname">Tae-Won Kwak</div><div class="mrole">Ph.D. Student</div><div class="mdesc">M.Sc., Life Sciences, KNU (2009)<br>Senior Researcher, Gyeongbuk Technopark</div></div></div>
       </div>
 
       <div class="mem-group">Undergraduate Researchers</div>
       <div class="mem-grid">
-        <div class="mcard"><div class="avatar">GH</div><div><div class="mname">Gyo-hyeok Geum</div><div class="mrole">Undergraduate Researcher</div></div></div>
-        <div class="mcard"><div class="avatar">SA</div><div><div class="mname">Suan Jung</div><div class="mrole">Undergraduate Researcher</div></div></div>
-        <div class="mcard"><div class="avatar">DJ</div><div><div class="mname">Dongjin Hong</div><div class="mrole">Undergraduate Researcher</div></div></div>
+        <div class="mcard"><div class="avatar"><img src="members-gyohyeok-keum.jpg" alt="Gyo-Hyeok Keum" onerror="this.remove();this.parentNode.textContent='GK'"></div><div><div class="mname">Gyo-Hyeok Keum</div><div class="mrole">Undergraduate Researcher</div></div></div>
+        <div class="mcard"><div class="avatar"><img src="members-suan-jeong.jpg" alt="Su An Jeong" onerror="this.remove();this.parentNode.textContent='SJ'"></div><div><div class="mname">Su An Jeong</div><div class="mrole">Undergraduate Researcher</div></div></div>
+        <div class="mcard"><div class="avatar"><img src="members-dongjin-hong.jpg" alt="Dongjin Hong" onerror="this.remove();this.parentNode.textContent='DJ'"></div><div><div class="mname">Dongjin Hong</div><div class="mrole">Undergraduate Researcher</div></div></div>
       </div>
 
       <div class="mem-group">Alumni</div>
       <div class="mem-grid">
-        <div class="mcard"><div class="avatar">ES</div><div><div class="mname">Eun-su Jo</div><div class="mrole">M.Sc. (2024)</div><div class="mdesc">Researcher, Daesung Environment &amp; Energy Co., Ltd.</div></div></div>
+        <div class="mcard"><div class="avatar">ES</div><div><div class="mname">Eun-Su Jo</div><div class="mrole">M.Sc. (2024)</div><div class="mdesc">Researcher, Daesung Environment &amp; Energy Co., Ltd.</div></div></div>
       </div>
     </section>
 
@@ -454,7 +456,7 @@
           <div class="info-row"><div class="ic">🏛️</div><div><div class="lbl">Affiliation</div><div class="val">Department of Biology, Kyungpook National University</div></div></div>
           <div class="info-row"><div class="ic">📍</div><div><div class="lbl">Address</div><div class="val">R217, Biology Building, Kyungpook National University<br><span style="font-weight:500;color:var(--muted);font-size:13px">80 Daehak-ro, Buk-gu, Daegu 41566, Korea</span></div></div></div>
         </div>
-        <div class="map"><iframe loading="lazy" title="map" src="https://www.google.com/maps?q=Kyungpook+National+University+Daegu&output=embed"></iframe></div>
+        <div class="map-wrap"><div class="map"><iframe loading="lazy" title="MPBL location map" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%EA%B2%BD%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90+%EC%83%9D%EB%AC%BC%ED%95%99%EA%B4%80&z=17&output=embed"></iframe></div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%EA%B2%BD%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90+%EC%83%9D%EB%AC%BC%ED%95%99%EA%B4%80" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
       </div>
     </section>
 
@@ -1006,15 +1008,15 @@ const PUBS=[
 ]
 ;
 const NEWS=[
-  {d:"2026.12.09",tag:"Talk",t:"Suan Jung and Gyo-hyeok Geum presented their undergraduate research"},
+  {d:"2026.12.09",tag:"Talk",t:"Su An Jeong and Gyo-Hyeok Keum presented their undergraduate research"},
   {d:"2026.11",tag:"Member",t:"Dongjin Hong joined the lab as an undergraduate researcher"},
   {d:"2026.09",tag:"Member",t:"Yein Kim joined the lab as a Ph.D. student"},
   {d:"2026.02",tag:"Member",t:"Dr. Jin-Soo Son joined the lab as a Research Professor"},
-  {d:"2026.01",tag:"Member",t:"Suan Jung and Gyo-hyeok Geum joined the lab as undergraduate researchers"},
+  {d:"2026.01",tag:"Member",t:"Su An Jeong and Gyo-Hyeok Keum joined the lab as undergraduate researchers"},
   {d:"2026",tag:"Paper",t:"<i>Desmodesmus intermedius</i> DIGS25 characterization published in Ocean and Polar Research"},
   {d:"2026",tag:"Paper",t:"Microalgal co-digestion study published in Waste and Biomass Valorization"},
   {d:"2026",tag:"Paper",t:"Water quality testing standards paper on dead <i>Pediastrum</i> cells published in J. Environ. Sci. Int."},
-  {d:"2025.09",tag:"Member",t:"Subeen Ahn joined the lab as an M.S. student"}
+  {d:"2025.09",tag:"Member",t:"Su Been Ahn joined the lab as an M.S. student"}
 ];
 function renderNews(){
   const row=n=>`<div class="news-row"><div class="d">${n.d}</div><div><span class="n-tag ${n.tag.toLowerCase()}">${n.tag}</span>${n.t}</div></div>`;
@@ -1143,6 +1145,40 @@ function frame(now){
 }
 size();const opgRO=new ResizeObserver(()=>{size();if(reduce)frame(performance.now());});opgRO.observe(cv);requestAnimationFrame(frame);
 }
+}
+</script>
+<div id="recruit-pop" class="rp" role="dialog" aria-modal="true" aria-label="MPBL 연구생 모집" hidden>
+  <div class="rp-box">
+    <button class="rp-x" type="button" aria-label="Close">&times;</button>
+    <a class="rp-img" data-tab="join" href="#join"><img src="popup-recruit.jpg" alt="MPBL 연구생 모집 포스터"></a>
+    <a class="rp-join" data-tab="join" href="#join">Join Us 바로가기 →</a>
+    <div class="rp-foot"><button type="button" class="rp-today">오늘 하루 보지 않기</button><button type="button" class="rp-close">닫기</button></div>
+  </div>
+</div>
+<style>
+.rp{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,20,48,.62);backdrop-filter:blur(3px);animation:rpIn .25s ease}
+.rp[hidden]{display:none}
+.rp-box{position:relative;width:min(420px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:5px solid var(--accent)}
+.rp-img{display:block;overflow:auto;min-height:0}
+.rp-img img{display:block;width:100%;height:auto}
+.rp-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(11,36,84,.75);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:2}
+.rp-join{display:block;text-align:center;padding:13px;background:var(--deep);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+.rp-join:hover{background:var(--deep-2)}
+.rp-foot{display:flex;justify-content:space-between;background:#f4f7fb;font-size:15px}
+.rp-foot button{flex:1;border:0;background:none;padding:12px;cursor:pointer;color:var(--deep);font:inherit}
+.rp-foot button+button{border-left:1px solid var(--line)}
+.rp-foot button:hover{background:var(--bg-tint)}
+@keyframes rpIn{from{opacity:0}to{opacity:1}}
+</style>
+<script>
+{
+const pop=document.getElementById("recruit-pop"),KEY="mpblRecruitHideUntil";
+let until=0;try{until=+localStorage.getItem(KEY)||0;}catch(e){}
+const close=()=>{pop.hidden=true;};
+if(Date.now()>until) pop.hidden=false;
+pop.addEventListener("click",e=>{if(e.target===pop||e.target.closest(".rp-x,.rp-close,[data-tab]"))close();});
+pop.querySelector(".rp-today").addEventListener("click",()=>{try{const d=new Date();d.setHours(24,0,0,0);localStorage.setItem(KEY,d.getTime());}catch(e){}close();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
 }
 </script>
 </body>
