@@ -24,6 +24,8 @@
   h2.section-title{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.2}
   .section-sub{color:var(--muted);margin-top:10px;max-width:680px}
   .section-sub.wide{max-width:none}
+  .data-fig{margin:24px 0 10px}
+  .data-fig img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
 
   /* NAV */
   header.nav{position:sticky;top:0;z-index:50;background:rgba(11,36,84,.96);backdrop-filter:blur(12px);color:#eef5ff}
@@ -271,11 +273,6 @@
         <button class="btn solid" data-tab="research">Explore Research</button>
         <button class="btn line" data-tab="join">Join the Lab</button>
       </div>
-      <div class="stats">
-        <a class="stat-scholar" href="https://scholar.google.com/citations?user=iGk7Te8AAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
-        <div class="stat"><b id="stat-pubs">0</b><span>PUBLICATIONS</span></div>
-        <div class="stat"><b>9</b><span>LAB MEMBERS</span></div>
-      </div>
     </div>
     <div class="hero-art"><canvas id="opg" aria-hidden="true"></canvas><div class="hero-logo"><img src="logo.png" alt="MPBL logo"></div></div>
   </div>
@@ -302,14 +299,16 @@
 
     <!-- RESEARCH -->
     <section class="panel" id="research" data-eyebrow="Research" data-title="Research Themes">
-      <p class="section-sub wide">We harness diverse microbes, from prokaryotes such as bacteria and cyanobacteria to eukaryotes such as microalgae and fungi, to meet the agricultural and environmental challenges of a changing future.</p>
+      <p class="section-sub wide">We harness diverse microbes, from prokaryotes such as bacteria and cyanobacteria to eukaryotes such as microalgae and fungi, to meet the agricultural and environmental challenges of a changing future. Our lab runs its own high-performance bioinformatics workstation, so we can draw on NCBI and other public databases and carry out whole-genome, microbiome, and transcriptome analyses in house.</p>
+      <figure class="data-fig"><img src="research-data-analysis.jpg" alt="In-house data analysis: microbiome, whole-genome sequencing, and transcriptome" loading="lazy"></figure>
       <h3 class="r-group"><span class="rg-dot"></span>Algal Research</h3>
       <div class="r-list">
         <article class="ritem noside figside">
           <h4>Oxygenic Photogranules</h4>
           <figure class="rfig"><img src="research-opg.jpg" alt="Oxygenic photogranules in a Petri dish" loading="lazy"></figure>
           <div>
-          <p>Oxygenic photogranules are self-assembled aggregates of microalgae and bacteria. They settle well, adsorb pollutants onto extracellular polymeric substances, and supply oxygen through photosynthesis. We apply them to wastewater treatment, especially the removal of persistent PPCPs and the treatment of ROS-concentrated wastewater, and recover renewable energy from the granule biomass.</p></div>
+          <p>Oxygenic photogranules (OPG) are self-assembled aggregates of microalgae and bacteria. They settle well, adsorb pollutants onto extracellular polymeric substances, and supply oxygen through photosynthesis.</p>
+          <p>We collect OPGs from a variety of wastewater treatment plants and use microbiome analysis to characterize their microbial composition, selecting granules that form especially well and show outstanding water-purification performance. From these granules we isolate microalgae and bacteria, assemble synthetic communities, and use metatranscriptomics to uncover how the algae and bacteria interact. Building on this, we add microbes that degrade PPCPs and plastics or remove heavy metals, designing functional OPGs tailored to specific pollutants.</p></div>
         </article>
         <article class="ritem noside figside">
           <h4>Algal Carbon Capture: Biomineralization and Blue Carbon</h4>
@@ -346,16 +345,18 @@
           <figure class="rfig"><img src="research-novel.jpg" alt="SEM and TEM images of novel bacterial isolates" loading="lazy"></figure>
           <div>
           <p>Only a small fraction of the microbes on Earth has been described, and each unrecorded species is a potential source of new enzymes, metabolites, and ecological functions. We isolate bacteria and fungi from unique and extreme habitats, including oceanic islands such as Dokdo and Jeju, coastal dunes, wetlands, and polar regions, and identify and report novel species through polyphasic taxonomy that combines genomic, phylogenetic, morphological, and physiological analyses.</p>
+          <p>We also sequence the whole genomes of these isolates to uncover their functional genes, metabolic pathways, and biosynthetic gene clusters, revealing the genetic basis of their ecological roles and biotechnological potential.</p>
           <p>These efforts expand the catalogue of biodiversity, secure national biological resources, and provide strains that can be developed for agricultural, environmental, and industrial use.</p></div>
         </article>
       </div>
       <h3 class="r-group plant"><span class="rg-dot"></span>Plant Research</h3>
       <div class="r-list">
-        <article class="ritem">
-          <div class="rside"><div class="rabbr">PLANT–MICROBE</div><div class="ric">🌱</div></div>
-          <div><h4>Plant–Microbe Interactions under Stress</h4>
+        <article class="ritem noside figside">
+          <h4>Plant–Microbiome Interactions under Stress</h4>
+          <figure class="rfig"><img src="research-plant-microbiome.png" alt="Plant with beneficial microbiome versus control under drought stress" loading="lazy"></figure>
+          <div>
           <p>Because plants cannot move, they rely on interactions with the microbes around them to survive. As global warming accelerates, plants face increasingly frequent and severe abiotic and biotic stresses. Under such stress, plants send out a "cry for help" and recruit beneficial microbes from their surroundings. These recruited microbes induce systemic resistance in the plant and strengthen its immunity against a wide range of stresses.</p>
-          <p>We study plant–microbe interactions across diverse stress environments and discover beneficial microbial resources that help crops withstand a changing climate.</p></div>
+          <p>Using multi-omics approaches, including transcriptomics, microbiome analysis, and metabolomics, we decipher the communication networks between plants and their microbiomes, aiming to help plants cope with a changing climate.</p></div>
         </article>
         <article class="ritem noside figside">
           <h4>Microbial Restoration of Endangered Plants</h4>
@@ -1057,7 +1058,7 @@ function renderChips(){
 }
 document.getElementById("pub-chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;yearSel=b.dataset.y;renderChips();renderPubs();});
 document.getElementById("pub-q").addEventListener("input",renderPubs);
-document.getElementById("stat-pubs").textContent=PUBS.length;
+{const sp=document.getElementById("stat-pubs");if(sp)sp.textContent=PUBS.length;}
 document.getElementById("home-pubs").innerHTML=PUBS.slice(0,5).map(p=>`<a class="hpub" data-tab="publications"><div class="pt"><span class="yr">${p.y}</span>${p.t}</div><div class="pm">${p.a} · <i class="j">${p.j}</i> ${p.v}</div></a>`).join("");
 renderNews();renderChips();renderPubs();
 
