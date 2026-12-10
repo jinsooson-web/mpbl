@@ -46,6 +46,12 @@
   .hero .c4{width:46px;height:46px;left:52%;top:40px;animation-delay:-2s}
   @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-14px,12px)}}
   .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center}
+  .hero-art{position:relative;width:260px;height:260px;justify-self:center}
+  @media(min-width:861px){.hero-inner{grid-template-columns:1fr 360px}.hero-art{justify-self:start}}
+  .hero-art .hero-logo{position:relative;z-index:2}
+  #opg{position:absolute;left:50%;top:50%;width:500px;height:500px;transform:translate(-50%,-50%);z-index:1;pointer-events:none}
+  .opg-cap{position:absolute;left:50%;bottom:-118px;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#b4dc4a;opacity:.9;transition:opacity .4s}
+  @media(max-width:860px){.opg-cap{bottom:-62px;font-size:11.5px}}
   .hero-logo{width:260px;height:260px;border-radius:50%;background:#fff;padding:18px;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.35)}
   .hero-logo img{width:100%;height:100%;display:block}
   .rcard:nth-child(even)::before{background:linear-gradient(90deg,var(--accent),var(--sky))}
@@ -213,15 +219,15 @@
     .mcard .avatar{width:130px;height:170px}
     .pi-card{grid-template-columns:1fr;justify-items:center;text-align:center}
     .edu li{justify-content:center}
-    .hero .c1{opacity:.4}
     .hero-inner{grid-template-columns:1fr}
-    .hero-logo{width:150px;height:150px;padding:10px;order:-1}
+    .hero-art{width:150px;height:150px;order:-1;margin:40px auto 30px}
+    .hero-logo{width:150px;height:150px;padding:10px}
+    #opg{width:300px;height:300px}
   }
   @media(max-width:1100px){.nav-links{display:none}.burger{display:block}.nav-links.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;background:var(--deep);padding:14px}.tab-btn{text-align:left}}
 </style>
 </head>
 <body class="on-home">
-<div class="draft-bar">초안 미리보기 · <span class="guess">추정</span> 표시는 확인이 필요한 내용입니다</div>
 <header class="nav">
   <div class="wrap nav-inner">
     <div class="logo" data-tab="home"><img class="mono" src="logo.png" alt="MPBL logo"><div>MPBL<small>Microalgae Physiology &amp; Biochemistry Lab</small></div></div>
@@ -239,7 +245,6 @@
 </header>
 
 <section class="hero">
-  <div class="cell c1"></div><div class="cell c2"></div><div class="cell c3"></div><div class="cell c4"></div>
   <div class="wrap hero-inner">
     <div>
       <div class="eyebrow">Dept. of Biology · Kyungpook National University</div>
@@ -255,7 +260,7 @@
         <div class="stat"><b>9</b><span>LAB MEMBERS</span></div>
       </div>
     </div>
-    <div class="hero-logo"><img src="logo.png" alt="MPBL logo"></div>
+    <div class="hero-art"><canvas id="opg" aria-hidden="true"></canvas><div class="hero-logo"><img src="logo.png" alt="MPBL logo"></div></div>
   </div>
 </section>
 
@@ -300,7 +305,7 @@
           <div class="rside"><div class="rabbr">ALGAE TO INSECTS</div><div class="ric">🦗</div></div>
           <div><h4>Upcycling Algal Waste Biomass into Edible Insects</h4>
           <p><i>Spirulina</i> is produced in growing volumes to meet the demand for phycocyanin, a natural blue pigment, but the biomass left after pigment extraction remains a disposal problem. Because this residue is rich in protein, we use it as feed for the mealworm <i>Tenebrio molitor</i> and the two-spotted cricket <i>Gryllus bimaculatus</i>.</p>
-          <p>Our goal is to turn algal waste into high-protein edible insects and to develop edible insects that carry new, de novo useful compounds derived from their algal diet. <span class="guess">추정</span></p>
+          <p>Our goal is to turn algal waste into high-protein edible insects and to develop edible insects that carry new, de novo useful compounds derived from their algal diet.</p>
           <div class="tags"><span><i>Spirulina</i></span><span>Phycocyanin residue</span><span>Insect feed</span><span>Edible insects</span><span>Circular bioeconomy</span></div></div>
         </article>
         <article class="ritem">
@@ -374,7 +379,7 @@
 
       <div class="mem-group">Researchers</div>
       <div class="mem-grid">
-        <div class="mcard"><div class="avatar"><img src="members-jinsoo-son.jpg" alt="Jin-Soo Son" onerror="this.remove();this.parentNode.textContent='JS'"></div><div><div class="mname">Jin-Soo Son, Ph.D.</div><div class="mrole">Research Invited Professor</div><div class="mdesc">Ph.D., Life Sciences, KNU (2022)<br>Postdoc, KRIBB (2022–2026)<br><a class="hp-btn" href="https://jinsooson.github.io" target="_blank" rel="noopener">Homepage ↗</a></div><div class="marea">Research areas · Plant–microbe interactions, insect-mediated plastic biooxidation</div></div></div>
+        <div class="mcard"><div class="avatar"><img src="members-jinsoo-son.jpg" alt="Jin-Soo Son" onerror="this.remove();this.parentNode.textContent='JS'"></div><div><div class="mname">Jin-Soo Son, Ph.D.</div><div class="mrole">Research Professor</div><div class="mdesc">Ph.D., Life Sciences, KNU (2022)<br>Postdoc, KRIBB (2022–2026)<br><a class="hp-btn" href="https://jinsooson.github.io" target="_blank" rel="noopener">Homepage ↗</a></div><div class="marea">Research areas · Plant–microbe interactions, insect-mediated plastic biooxidation</div></div></div>
       </div>
 
       <div class="mem-group">Graduate Students</div>
@@ -1004,7 +1009,7 @@ const NEWS=[
   {d:"2026.12.09",tag:"Talk",t:"Suan Jung and Gyo-hyeok Geum presented their undergraduate research"},
   {d:"2026.11",tag:"Member",t:"Dongjin Hong joined the lab as an undergraduate researcher"},
   {d:"2026.09",tag:"Member",t:"Yein Kim joined the lab as a Ph.D. student"},
-  {d:"2026.02",tag:"Member",t:"Dr. Jin-Soo Son joined the lab as a Research Invited Professor"},
+  {d:"2026.02",tag:"Member",t:"Dr. Jin-Soo Son joined the lab as a Research Professor"},
   {d:"2026.01",tag:"Member",t:"Suan Jung and Gyo-hyeok Geum joined the lab as undergraduate researchers"},
   {d:"2026",tag:"Paper",t:"<i>Desmodesmus intermedius</i> DIGS25 characterization published in Ocean and Polar Research"},
   {d:"2026",tag:"Paper",t:"Microalgal co-digestion study published in Waste and Biomass Valorization"},
@@ -1054,6 +1059,91 @@ function show(id){
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t){e.preventDefault();show(t.dataset.tab);}});
 document.getElementById("burger").addEventListener("click",()=>menu.classList.toggle("open"));
 const h=location.hash.slice(1); if(h&&document.getElementById(h)) show(h);
+
+{
+const cv=document.getElementById("opg"),cap=document.getElementById("opg-cap");
+if(cv&&cv.getContext){
+const ctx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,S=1;const rnd=(a,b)=>a+Math.random()*(b-a);
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;S=W/500;cv.width=W*d;cv.height=W*d;ctx.setTransform(d,0,0,d,0,0);}
+const parts=[];
+for(let i=0;i<34;i++)parts.push({k:"sludge",r:rnd(3.5,7),c:["#7a5a3c","#8f6d48","#5e4630","#a07c55"][i%4],ang:rnd(0,6.28),rad:rnd(140,168),sh:rnd(0,6.28)});
+for(let i=0;i<70;i++){const rod=Math.random()<.6;parts.push({k:rod?"rod":"coc",r:rod?rnd(2.2,3):rnd(1.8,2.6),l:rnd(6,10),c:["#00b4f0","#7fd6f7","#2a7fd4","#c9ecfb"][i%4],ang:rnd(0,6.28),rad:rnd(136,178),sh:rnd(0,6.28)});}
+parts.forEach(p=>{p.x=rnd(10,490);p.y=rnd(10,490);p.vx=rnd(-.25,.25);p.vy=rnd(-.25,.25);p.rot=rnd(0,6.28);});
+for(let i=0;i<90;i++){const rod=Math.random()<.6;parts.push({k:rod?"rod":"coc",grow:true,b:rnd(.35,.97),r:rod?rnd(2,2.8):rnd(1.7,2.4),l:rnd(6,9),c:["#00b4f0","#7fd6f7","#2a7fd4","#c9ecfb"][i%4],ang:rnd(0,6.28),rad:rnd(134,180),sh:rnd(0,6.28),x:250,y:250,vx:0,vy:0,rot:0});}
+const fils=[];
+for(let i=0;i<12;i++)fils.push({n:16,seg:rnd(8,10),x:rnd(40,460),y:rnd(40,460),a:rnd(0,6.28),va:rnd(-.004,.004),vx:rnd(-.2,.2),vy:rnd(-.2,.2),th:(i/12)*6.28+rnd(-.2,.2),R:rnd(189,195),ph:rnd(0,6.28),c:i%3?"#8cc800":"#5a9e00"});
+const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+for(let i=0;i<42;i++){const L=i%3;fils.push({grow:true,b:[.08,.38,.66][L]+rnd(0,.2),n:Math.round(rnd(14,22)),seg:rnd(7,10),th:rnd(0,6.28),R:[192,206,220][L]+rnd(-3,3),ph:rnd(0,6.28),dir:Math.random()<.5?1:-1,c:["#5a9e00","#8cc800","#a3dc1a"][L],x:0,y:0,a:0,va:0,vx:0,vy:0});}
+const T=17;let t0=performance.now(),spin=0;
+function phase(t){ // returns gather (particles), wrap (filaments)
+  const g=ease((t-1.5)/5)*(1-ease((t-14.3)/2.2));
+  const w=ease((t-5)/6.5)*(1-ease((t-14)/2.2));
+  return [g,w];
+}
+function label(t){return t<2?"Sludge & microbes":t<4.5?"Microbes aggregate":t<6.5?"Filamentous algae wrap":t<9.5?"Algae & microbes proliferate":t<13?"Oxygenic photogranule":"Sludge & microbes";}
+function frame(now){
+  const t=reduce?12.6:((now-t0)/1000)%T;
+  const [g,w]=phase(t);spin+=reduce?0:.0016;
+  ctx.clearRect(0,0,W,W);ctx.save();ctx.scale(S,S);
+  const cx=250,cy=250;
+  // granule glow
+  if(w>0){const gr=ctx.createRadialGradient(cx,cy,120,cx,cy,240);gr.addColorStop(0,"rgba(140,200,0,0)");gr.addColorStop(.8,`rgba(140,200,0,${.16*w})`);gr.addColorStop(1,"rgba(140,200,0,0)");ctx.fillStyle=gr;ctx.beginPath();ctx.arc(cx,cy,240,0,6.28);ctx.fill();}
+  // biofilm (EPS matrix) around the aggregated microbes
+  const bf=ease((t-3.5)/3)*(1-ease((t-14)/2.2));
+  if(bf>0){
+    ctx.beginPath();
+    for(let j=0;j<=72;j++){const aa=j/72*6.283,rr=183+Math.sin(aa*5+now/900)*3+Math.sin(aa*9-now/1300)*2;const x=cx+Math.cos(aa)*rr,y=cy+Math.sin(aa)*rr;j?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+    ctx.closePath();
+    const eg=ctx.createRadialGradient(cx,cy,128,cx,cy,186);
+    eg.addColorStop(0,`rgba(127,214,247,${.30*bf})`);eg.addColorStop(.6,`rgba(150,190,170,${.22*bf})`);eg.addColorStop(1,`rgba(160,124,85,${.12*bf})`);
+    ctx.fillStyle=eg;ctx.fill();
+    ctx.strokeStyle=`rgba(201,236,251,${.35*bf})`;ctx.lineWidth=1.2;ctx.setLineDash([3,5]);ctx.stroke();ctx.setLineDash([]);
+  }
+  // particles
+  for(const p of parts){
+    if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<5||p.x>495)p.vx*=-1;if(p.y<5||p.y>495)p.vy*=-1;p.rot+=.01;}
+    const a=p.ang+spin*1.3+Math.sin(now/1500+p.sh)*.02,tr=p.rad+Math.sin(now/900+p.sh)*2;
+    const tx=cx+Math.cos(a)*tr,ty=cy+Math.sin(a)*tr;
+    let x=p.x+(tx-p.x)*g,y=p.y+(ty-p.y)*g,sc=1;
+    if(p.grow){if(g<=p.b)continue;sc=ease((g-p.b)/.12);x=tx;y=ty;}
+    ctx.fillStyle=p.c;ctx.globalAlpha=.85*sc;
+    if(p.k==="sludge"){ctx.beginPath();for(let j=0;j<7;j++){const aa=j/7*6.28,rr=p.r*(.75+.35*Math.sin(j*2.3+p.sh));ctx.lineTo(x+Math.cos(aa)*rr,y+Math.sin(aa)*rr);}ctx.closePath();ctx.fill();}
+    else if(p.k==="rod"){ctx.save();ctx.translate(x,y);ctx.rotate(p.rot*(1-g)+(a+1.57)*g);ctx.beginPath();ctx.roundRect?ctx.roundRect(-p.l/2,-p.r,p.l,p.r*2,p.r):ctx.rect(-p.l/2,-p.r,p.l,p.r*2);ctx.fill();ctx.restore();}
+    else{ctx.beginPath();ctx.arc(x,y,p.r,0,6.28);ctx.fill();}
+  }
+  ctx.globalAlpha=1;
+  // filaments
+  ctx.lineCap="round";
+  for(const f of fils){
+    if(f.grow){
+      if(w<=f.b)continue;
+      const nv=Math.max(2,Math.round(f.n*ease((w-f.b)/.3)));
+      ctx.beginPath();
+      for(let i=0;i<nv;i++){const th=f.th+spin+f.dir*i*(f.seg/f.R),rr=f.R+Math.sin(i*1.1+now/700+f.ph)*3;const x=cx+Math.cos(th)*rr,y=cy+Math.sin(th)*rr;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+      ctx.strokeStyle=f.c;ctx.lineWidth=3.6;ctx.globalAlpha=.85;ctx.stroke();ctx.strokeStyle="rgba(255,255,255,.3)";ctx.lineWidth=1;ctx.stroke();
+      continue;
+    }
+    if(!reduce){f.x+=f.vx;f.y+=f.vy;f.a+=f.va;if(f.x<30||f.x>470)f.vx*=-1;if(f.y<30||f.y>470)f.vy*=-1;}
+    ctx.beginPath();
+    for(let i=0;i<f.n;i++){
+      const wob=Math.sin(i*.9+now/600+f.ph)*4;
+      const fx=f.x+Math.cos(f.a)*i*f.seg-Math.sin(f.a)*wob,fy=f.y+Math.sin(f.a)*i*f.seg+Math.cos(f.a)*wob;
+      const th=f.th+spin+i*(f.seg/f.R),rr=f.R+Math.sin(i*1.1+now/700+f.ph)*3;
+      const wx=cx+Math.cos(th)*rr,wy=cy+Math.sin(th)*rr;
+      const x=fx+(wx-fx)*w,y=fy+(wy-fy)*w;
+      i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+    }
+    ctx.strokeStyle=f.c;ctx.lineWidth=4.2;ctx.globalAlpha=.9;ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=1.2;ctx.stroke();
+  }
+  ctx.globalAlpha=1;ctx.restore();
+  if(cap){const L=label(t);if(cap.textContent!==L)cap.textContent=L;}
+  if(!reduce)requestAnimationFrame(frame);
+}
+size();const opgRO=new ResizeObserver(()=>{size();if(reduce)frame(performance.now());});opgRO.observe(cv);requestAnimationFrame(frame);
+}
+}
 </script>
 </body>
 </html>
