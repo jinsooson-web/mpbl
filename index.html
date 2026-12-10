@@ -23,6 +23,7 @@
   .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--brand-2);font-weight:800;margin-bottom:10px}
   h2.section-title{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.2}
   .section-sub{color:var(--muted);margin-top:10px;max-width:680px}
+  .section-sub.wide{max-width:none}
 
   /* NAV */
   header.nav{position:sticky;top:0;z-index:50;background:rgba(11,36,84,.96);backdrop-filter:blur(12px);color:#eef5ff}
@@ -69,6 +70,8 @@
   .btn.line:hover{background:rgba(255,255,255,.08)}
   .stats{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
   .stat b{display:block;font-size:28px;font-weight:900;color:#fff;line-height:1}
+  .stat-scholar{align-self:center;padding:10px 20px;border-radius:999px;background:linear-gradient(135deg,#5a9e00,#8cc800);color:#fff;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 6px 16px rgba(110,170,0,.35);transition:transform .15s,box-shadow .15s}
+  .stat-scholar:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(110,170,0,.5)}
   .stat span{font-size:12px;color:#a9c3e6;letter-spacing:.06em}
 
   /* PANELS */
@@ -169,6 +172,8 @@
   .mrole{font-weight:800;font-size:21px;margin-top:10px;background:linear-gradient(90deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
   .mdesc{color:#34445e;font-size:16px;line-height:1.7;margin-top:10px;font-weight:600}
   .mdesc a.hp-btn{display:inline-block;margin-top:10px;padding:7px 16px;border-radius:999px;background:linear-gradient(135deg,#5a9e00,#8cc800);color:#fff;font-weight:800;font-size:14.5px;box-shadow:0 6px 16px rgba(110,170,0,.35);transition:.2s}
+  .pub-scholar{margin-bottom:16px;font-size:16px;color:var(--muted)}
+  .pub-scholar a{color:var(--brand);font-weight:700}
   .mdesc a.hp-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(110,170,0,.45)}
   .marea{font-size:15px;color:var(--brand);font-style:italic;margin-top:10px;font-weight:700}
   .mdesc a{color:var(--brand-2);font-weight:700}
@@ -267,8 +272,8 @@
         <button class="btn line" data-tab="join">Join the Lab</button>
       </div>
       <div class="stats">
+        <a class="stat-scholar" href="https://scholar.google.com/citations?user=iGk7Te8AAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
         <div class="stat"><b id="stat-pubs">0</b><span>PUBLICATIONS</span></div>
-        <div class="stat"><b>8</b><span>RESEARCH THEMES</span></div>
         <div class="stat"><b>9</b><span>LAB MEMBERS</span></div>
       </div>
     </div>
@@ -297,38 +302,34 @@
 
     <!-- RESEARCH -->
     <section class="panel" id="research" data-eyebrow="Research" data-title="Research Themes">
-      <p class="section-sub">We harness diverse microbes, from prokaryotes such as bacteria and cyanobacteria to eukaryotes such as microalgae and fungi, to meet the agricultural and environmental challenges of a changing future.</p>
+      <p class="section-sub wide">We harness diverse microbes, from prokaryotes such as bacteria and cyanobacteria to eukaryotes such as microalgae and fungi, to meet the agricultural and environmental challenges of a changing future.</p>
       <h3 class="r-group"><span class="rg-dot"></span>Algal Research</h3>
       <div class="r-list">
         <article class="ritem noside figside">
           <h4>Oxygenic Photogranules</h4>
           <figure class="rfig"><img src="research-opg.jpg" alt="Oxygenic photogranules in a Petri dish" loading="lazy"></figure>
           <div>
-          <p>Oxygenic photogranules are self-assembled aggregates of microalgae and bacteria. They settle well, adsorb pollutants onto extracellular polymeric substances, and supply oxygen through photosynthesis. We apply them to wastewater treatment, especially the removal of persistent PPCPs and the treatment of ROS-concentrated wastewater, and recover renewable energy from the granule biomass.</p>
-          <div class="tags"><span>Algal-bacterial granules</span><span>Wastewater treatment</span><span>PPCPs</span><span>Energy recovery</span></div></div>
+          <p>Oxygenic photogranules are self-assembled aggregates of microalgae and bacteria. They settle well, adsorb pollutants onto extracellular polymeric substances, and supply oxygen through photosynthesis. We apply them to wastewater treatment, especially the removal of persistent PPCPs and the treatment of ROS-concentrated wastewater, and recover renewable energy from the granule biomass.</p></div>
         </article>
         <article class="ritem noside figside">
           <h4>Algal Carbon Capture: Biomineralization and Blue Carbon</h4>
           <figure class="rfig"><img src="research-madcap.jpg" alt="SEM image of MadCAP" loading="lazy"></figure>
           <div>
           <p>Algae offer two complementary routes to lock away atmospheric CO₂. In MadCAP (Microalgae-driven Calcium carbonate And biomass Production), marine and freshwater microalgae drive calcium carbonate precipitation alongside biomass growth, and the resulting carbonate can serve as a sustainable material for eco-friendly construction, carbon storage, and functional bioproducts.</p>
-          <p>In our blue carbon research, we use diverse algal resources to capture and store CO₂ and trace carbon pathways within algal systems to understand sequestration dynamics, while converting the biomass into energy and high-value products.</p>
-          <div class="tags"><span>CO₂ mitigation</span><span>Biomineralization</span><span>CaCO₃</span><span>Carbon tracing</span></div></div>
+          <p>In our blue carbon research, we use diverse algal resources to capture and store CO₂ and trace carbon pathways within algal systems to understand sequestration dynamics, while converting the biomass into energy and high-value products.</p></div>
         </article>
         <article class="ritem noside figside">
           <h4>Upcycling Algal Waste Biomass into Edible Insects</h4>
           <figure class="rfig"><img src="research-insects.jpg" alt="Mealworms fed with spirulina residue, with applications in postoperative recovery and frass fertilizer" loading="lazy"></figure>
           <div>
           <p><i>Spirulina</i> is produced in growing volumes to meet the demand for phycocyanin, a natural blue pigment, but the biomass left after pigment extraction remains a disposal problem. Because this residue is rich in protein, we use it as feed for the mealworm <i>Tenebrio molitor</i> and the two-spotted cricket <i>Gryllus bimaculatus</i>.</p>
-          <p>Our goal is to turn algal waste into high-protein edible insects and to develop edible insects that carry new, de novo useful compounds derived from their algal diet.</p>
-          <div class="tags"><span><i>Spirulina</i></span><span>Phycocyanin residue</span><span>Insect feed</span><span>Edible insects</span><span>Circular bioeconomy</span></div></div>
+          <p>Our goal is to turn algal waste into high-protein edible insects and to develop edible insects that carry new, de novo useful compounds derived from their algal diet.</p></div>
         </article>
         <article class="ritem noside figside">
           <h4>Biomass Valorization and Microcystin Removal</h4>
           <figure class="rfig"><img src="research-biomass.jpg" alt="Microalgal culture, light micrograph of green algal cells, and TEM image of a cell" loading="lazy"></figure>
           <div>
-          <p>We harvest bloom-forming cyanobacteria, mainly <i>Microcystis</i> spp., to remove microcystins that threaten ecosystems and public health, and convert the harvested biomass into renewable energy carriers. This approach supports both harmful algal bloom management and bioenergy production.</p>
-          <div class="tags"><span><i>Microcystis</i></span><span>Microcystin</span><span>Anaerobic digestion</span><span>Bioenergy</span></div></div>
+          <p>We harvest bloom-forming cyanobacteria, mainly <i>Microcystis</i> spp., to remove microcystins that threaten ecosystems and public health, and convert the harvested biomass into renewable energy carriers. This approach supports both harmful algal bloom management and bioenergy production.</p></div>
         </article>
       </div>
       <h3 class="r-group env"><span class="rg-dot"></span>Environmental Research</h3>
@@ -338,16 +339,14 @@
           <figure class="rfig"><img src="research-plastic.jpg" alt="Illustration of microbial enzymatic oxidation of polyethylene" loading="lazy"></figure>
           <div>
           <p>A plastic product takes about five seconds to make, is used for five minutes, and can take five hundred years to break down. Bioplastics were developed as an alternative, but they too degrade only under specific conditions. Microbes carry enzymes that can oxidize such persistent materials, yet this research is still at an early stage.</p>
-          <p>Through microbiome analysis, transcriptomics, and heterologous expression, we discover microbial enzymes that oxidize conventional plastics such as polyethylene (PE) and polystyrene (PS), and bioplastics such as PBAT, PLA, and PCL.</p>
-          <div class="tags"><span>PE</span><span>PS</span><span>PBAT</span><span>PLA</span><span>PCL</span><span>Microbiome</span><span>Transcriptomics</span><span>Heterologous expression</span></div></div>
+          <p>Through microbiome analysis, transcriptomics, and heterologous expression, we discover microbial enzymes that oxidize conventional plastics such as polyethylene (PE) and polystyrene (PS), and bioplastics such as PBAT, PLA, and PCL.</p></div>
         </article>
         <article class="ritem noside figside">
           <h4>Discovery of Novel Microbial Resources</h4>
           <figure class="rfig"><img src="research-novel.jpg" alt="SEM and TEM images of novel bacterial isolates" loading="lazy"></figure>
           <div>
           <p>Only a small fraction of the microbes on Earth has been described, and each unrecorded species is a potential source of new enzymes, metabolites, and ecological functions. We isolate bacteria and fungi from unique and extreme habitats, including oceanic islands such as Dokdo and Jeju, coastal dunes, wetlands, and polar regions, and identify and report novel species through polyphasic taxonomy that combines genomic, phylogenetic, morphological, and physiological analyses.</p>
-          <p>These efforts expand the catalogue of biodiversity, secure national biological resources, and provide strains that can be developed for agricultural, environmental, and industrial use.</p>
-          <div class="tags"><span>Novel bacteria</span><span>Novel fungi</span><span>Polyphasic taxonomy</span><span>Biological resources</span></div></div>
+          <p>These efforts expand the catalogue of biodiversity, secure national biological resources, and provide strains that can be developed for agricultural, environmental, and industrial use.</p></div>
         </article>
       </div>
       <h3 class="r-group plant"><span class="rg-dot"></span>Plant Research</h3>
@@ -356,16 +355,14 @@
           <div class="rside"><div class="rabbr">PLANT–MICROBE</div><div class="ric">🌱</div></div>
           <div><h4>Plant–Microbe Interactions under Stress</h4>
           <p>Because plants cannot move, they rely on interactions with the microbes around them to survive. As global warming accelerates, plants face increasingly frequent and severe abiotic and biotic stresses. Under such stress, plants send out a "cry for help" and recruit beneficial microbes from their surroundings. These recruited microbes induce systemic resistance in the plant and strengthen its immunity against a wide range of stresses.</p>
-          <p>We study plant–microbe interactions across diverse stress environments and discover beneficial microbial resources that help crops withstand a changing climate.</p>
-          <div class="tags"><span>Cry for help</span><span>Induced systemic resistance</span><span>Rhizosphere</span><span>Abiotic and biotic stress</span><span>Beneficial microbes</span></div></div>
+          <p>We study plant–microbe interactions across diverse stress environments and discover beneficial microbial resources that help crops withstand a changing climate.</p></div>
         </article>
         <article class="ritem noside figside">
           <h4>Microbial Restoration of Endangered Plants</h4>
           <figure class="rfig"><img src="research-korean-fir-circles.png" alt="Root-associated fungal genera of Korean fir grouped by phylum" loading="lazy"></figure>
           <div>
           <p>The Korean fir (<i>Abies koreana</i>) is a conifer endemic to Korea that grows naturally on the high mountains of Jirisan and Hallasan. Its populations have been declining rapidly as the climate warms, and it is now listed as an endangered species.</p>
-          <p>We compare the root-associated fungal and bacterial communities of living and dead trees and examine how they relate to soil properties and topography in native habitats. Building on these findings, we aim to discover beneficial microbes that support the survival and regeneration of the Korean fir and to develop microbe-based strategies for restoring endangered plants.</p>
-          <div class="tags"><span><i>Abies koreana</i></span><span>Endemic species</span><span>Rhizosphere fungi</span><span>Microbial restoration</span></div></div>
+          <p>We compare the root-associated fungal and bacterial communities of living and dead trees and examine how they relate to soil properties and topography in native habitats. Building on these findings, we aim to discover beneficial microbes that support the survival and regeneration of the Korean fir and to develop microbe-based strategies for restoring endangered plants.</p></div>
         </article>
       </div>
     </section>
@@ -378,7 +375,7 @@
         <div>
           <h3>Ji Won Hong, Ph.D.</h3>
           <div class="role">Associate Professor · Department of Biology, Kyungpook National University</div>
-<p class="mdesc" style="margin-top:10px">✉️ <a href="mailto:jwhong@knu.ac.kr">jwhong@knu.ac.kr</a></p>
+<p class="mdesc" style="margin-top:10px">✉️ <a href="mailto:jwhong@knu.ac.kr">jwhong@knu.ac.kr</a><br><a class="hp-btn" href="https://scholar.google.com/citations?user=iGk7Te8AAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a></p>
         </div>
           <div class="cv-cols pi-cv">
           <div><div class="cv-h">Experience</div>
@@ -424,6 +421,7 @@
 
     <!-- PUBLICATIONS -->
     <section class="panel" id="publications" data-eyebrow="Output" data-title="Publications">
+      <p class="pub-scholar">Full and up-to-date list on <a href="https://scholar.google.com/citations?user=iGk7Te8AAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a></p>
       <div class="pub-tools">
         <input id="pub-q" type="search" placeholder="Search title, author, journal, species…">
         <div class="chips" id="pub-chips"></div>
