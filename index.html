@@ -123,8 +123,18 @@
   .r-group.plant .rg-dot{background:linear-gradient(135deg,var(--accent),var(--sky))}
   .r-group small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:auto}
   .r-list{display:flex;flex-direction:column}
+  .rfig{margin:6px 0 18px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .rfig img{display:block;width:100%;height:auto}
+  .rfig figcaption{margin-top:8px;font-size:14px;color:#5a6b85;text-align:center}
   .ritem{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:34px 0;border-bottom:1px solid var(--line)}
   .ritem:last-child{border-bottom:0}
+  .ritem.noside{grid-template-columns:1fr}
+  .ritem.figside{grid-template-columns:360px 1fr;align-items:start;row-gap:6px}
+  .ritem.figside h4{grid-column:1/-1;margin-bottom:8px}
+  .ritem.figside .rfig{margin:0}
+  @media(max-width:860px){.ritem.figside{grid-template-columns:1fr}.ritem.figside .rfig{max-width:440px}}
+  .ritem.noside h4{display:flex;align-items:center;gap:12px}
+  .ritem.noside h4::before{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--sky));flex:none}
   .rside{display:flex;flex-direction:column;gap:12px}
   .rside .rabbr{font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--brand-2)}
   .rside .ric{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--bg-tint)}
@@ -290,45 +300,51 @@
       <p class="section-sub">We harness diverse microbes, from prokaryotes such as bacteria and cyanobacteria to eukaryotes such as microalgae and fungi, to meet the agricultural and environmental challenges of a changing future.</p>
       <h3 class="r-group"><span class="rg-dot"></span>Algal Research</h3>
       <div class="r-list">
-        <article class="ritem">
-          <div class="rside"><div class="rabbr">OPGs</div><div class="ric">🟢</div></div>
-          <div><h4>Oxygenic Photogranules</h4>
+        <article class="ritem noside figside">
+          <h4>Oxygenic Photogranules</h4>
+          <figure class="rfig"><img src="research-opg.jpg" alt="Oxygenic photogranules in a Petri dish" loading="lazy"></figure>
+          <div>
           <p>Oxygenic photogranules are self-assembled aggregates of microalgae and bacteria. They settle well, adsorb pollutants onto extracellular polymeric substances, and supply oxygen through photosynthesis. We apply them to wastewater treatment, especially the removal of persistent PPCPs and the treatment of ROS-concentrated wastewater, and recover renewable energy from the granule biomass.</p>
           <div class="tags"><span>Algal-bacterial granules</span><span>Wastewater treatment</span><span>PPCPs</span><span>Energy recovery</span></div></div>
         </article>
-        <article class="ritem">
-          <div class="rside"><div class="rabbr">MadCAP · BLUE CARBON</div><div class="ric">🌊</div></div>
-          <div><h4>Algal Carbon Capture: Biomineralization and Blue Carbon</h4>
+        <article class="ritem noside figside">
+          <h4>Algal Carbon Capture: Biomineralization and Blue Carbon</h4>
+          <figure class="rfig"><img src="research-madcap.jpg" alt="SEM image of MadCAP" loading="lazy"></figure>
+          <div>
           <p>Algae offer two complementary routes to lock away atmospheric CO₂. In MadCAP (Microalgae-driven Calcium carbonate And biomass Production), marine and freshwater microalgae drive calcium carbonate precipitation alongside biomass growth, and the resulting carbonate can serve as a sustainable material for eco-friendly construction, carbon storage, and functional bioproducts.</p>
           <p>In our blue carbon research, we use diverse algal resources to capture and store CO₂ and trace carbon pathways within algal systems to understand sequestration dynamics, while converting the biomass into energy and high-value products.</p>
           <div class="tags"><span>CO₂ mitigation</span><span>Biomineralization</span><span>CaCO₃</span><span>Carbon tracing</span></div></div>
         </article>
-        <article class="ritem">
-          <div class="rside"><div class="rabbr">ALGAE TO INSECTS</div><div class="ric">🦗</div></div>
-          <div><h4>Upcycling Algal Waste Biomass into Edible Insects</h4>
+        <article class="ritem noside figside">
+          <h4>Upcycling Algal Waste Biomass into Edible Insects</h4>
+          <figure class="rfig"><img src="research-insects.jpg" alt="Mealworms fed with spirulina residue, with applications in postoperative recovery and frass fertilizer" loading="lazy"></figure>
+          <div>
           <p><i>Spirulina</i> is produced in growing volumes to meet the demand for phycocyanin, a natural blue pigment, but the biomass left after pigment extraction remains a disposal problem. Because this residue is rich in protein, we use it as feed for the mealworm <i>Tenebrio molitor</i> and the two-spotted cricket <i>Gryllus bimaculatus</i>.</p>
           <p>Our goal is to turn algal waste into high-protein edible insects and to develop edible insects that carry new, de novo useful compounds derived from their algal diet.</p>
           <div class="tags"><span><i>Spirulina</i></span><span>Phycocyanin residue</span><span>Insect feed</span><span>Edible insects</span><span>Circular bioeconomy</span></div></div>
         </article>
-        <article class="ritem">
-          <div class="rside"><div class="rabbr">HAB CONTROL</div><div class="ric">🧪</div></div>
-          <div><h4>Biomass Valorization and Microcystin Removal</h4>
+        <article class="ritem noside figside">
+          <h4>Biomass Valorization and Microcystin Removal</h4>
+          <figure class="rfig"><img src="research-biomass.jpg" alt="Microalgal culture, light micrograph of green algal cells, and TEM image of a cell" loading="lazy"></figure>
+          <div>
           <p>We harvest bloom-forming cyanobacteria, mainly <i>Microcystis</i> spp., to remove microcystins that threaten ecosystems and public health, and convert the harvested biomass into renewable energy carriers. This approach supports both harmful algal bloom management and bioenergy production.</p>
           <div class="tags"><span><i>Microcystis</i></span><span>Microcystin</span><span>Anaerobic digestion</span><span>Bioenergy</span></div></div>
         </article>
       </div>
       <h3 class="r-group env"><span class="rg-dot"></span>Environmental Research</h3>
       <div class="r-list">
-        <article class="ritem">
-          <div class="rside"><div class="rabbr">PLASTIC DEGRADATION</div><div class="ric">♻️</div></div>
-          <div><h4>Microbial Enzymes for Degrading Plastics and Bioplastics</h4>
-          <p>A plastic product takes about five seconds to make, is used for five minutes, and can take five hundred years to break down. Bioplastics were developed as an alternative, but they too degrade only under specific conditions. Microbes carry enzymes that can break down such non-degradable materials, yet this research is still at an early stage.</p>
-          <p>Through microbiome analysis, transcriptomics, and heterologous expression, we discover microbial enzymes that degrade conventional plastics such as polyethylene (PE) and polystyrene (PS), and bioplastics such as PBAT, PLA, and PCL.</p>
+        <article class="ritem noside figside">
+          <h4>Microbial Enzymes for Oxidizing Plastics and Bioplastics</h4>
+          <figure class="rfig"><img src="research-plastic.jpg" alt="Illustration of microbial enzymatic oxidation of polyethylene" loading="lazy"></figure>
+          <div>
+          <p>A plastic product takes about five seconds to make, is used for five minutes, and can take five hundred years to break down. Bioplastics were developed as an alternative, but they too degrade only under specific conditions. Microbes carry enzymes that can oxidize such persistent materials, yet this research is still at an early stage.</p>
+          <p>Through microbiome analysis, transcriptomics, and heterologous expression, we discover microbial enzymes that oxidize conventional plastics such as polyethylene (PE) and polystyrene (PS), and bioplastics such as PBAT, PLA, and PCL.</p>
           <div class="tags"><span>PE</span><span>PS</span><span>PBAT</span><span>PLA</span><span>PCL</span><span>Microbiome</span><span>Transcriptomics</span><span>Heterologous expression</span></div></div>
         </article>
-        <article class="ritem">
-          <div class="rside"><div class="rabbr">NEW SPECIES</div><div class="ric">🔬</div></div>
-          <div><h4>Discovery of Novel Microbial Resources</h4>
+        <article class="ritem noside figside">
+          <h4>Discovery of Novel Microbial Resources</h4>
+          <figure class="rfig"><img src="research-novel.jpg" alt="SEM and TEM images of novel bacterial isolates" loading="lazy"></figure>
+          <div>
           <p>Only a small fraction of the microbes on Earth has been described, and each unrecorded species is a potential source of new enzymes, metabolites, and ecological functions. We isolate bacteria and fungi from unique and extreme habitats, including oceanic islands such as Dokdo and Jeju, coastal dunes, wetlands, and polar regions, and identify and report novel species through polyphasic taxonomy that combines genomic, phylogenetic, morphological, and physiological analyses.</p>
           <p>These efforts expand the catalogue of biodiversity, secure national biological resources, and provide strains that can be developed for agricultural, environmental, and industrial use.</p>
           <div class="tags"><span>Novel bacteria</span><span>Novel fungi</span><span>Polyphasic taxonomy</span><span>Biological resources</span></div></div>
@@ -343,9 +359,10 @@
           <p>We study plant–microbe interactions across diverse stress environments and discover beneficial microbial resources that help crops withstand a changing climate.</p>
           <div class="tags"><span>Cry for help</span><span>Induced systemic resistance</span><span>Rhizosphere</span><span>Abiotic and biotic stress</span><span>Beneficial microbes</span></div></div>
         </article>
-        <article class="ritem">
-          <div class="rside"><div class="rabbr">CONSERVATION</div><div class="ric">🌲</div></div>
-          <div><h4>Microbial Restoration of Endangered Plants</h4>
+        <article class="ritem noside figside">
+          <h4>Microbial Restoration of Endangered Plants</h4>
+          <figure class="rfig"><img src="research-korean-fir-circles.png" alt="Root-associated fungal genera of Korean fir grouped by phylum" loading="lazy"></figure>
+          <div>
           <p>The Korean fir (<i>Abies koreana</i>) is a conifer endemic to Korea that grows naturally on the high mountains of Jirisan and Hallasan. Its populations have been declining rapidly as the climate warms, and it is now listed as an endangered species.</p>
           <p>We compare the root-associated fungal and bacterial communities of living and dead trees and examine how they relate to soil properties and topography in native habitats. Building on these findings, we aim to discover beneficial microbes that support the survival and regeneration of the Korean fir and to develop microbe-based strategies for restoring endangered plants.</p>
           <div class="tags"><span><i>Abies koreana</i></span><span>Endemic species</span><span>Rhizosphere fungi</span><span>Microbial restoration</span></div></div>
@@ -389,7 +406,7 @@
         <div class="mcard"><div class="avatar"><img src="members-yein-kim.jpg" alt="Yein Kim" onerror="this.remove();this.parentNode.textContent='YK'"></div><div><div class="mname">Yein Kim</div><div class="mrole">Ph.D. Student</div><div class="mdesc">M.Sc., Microbiology, Dankook University (2026)</div></div></div>
         <div class="mcard"><div class="avatar"><img src="members-subeen-ahn.jpg" alt="Su Been Ahn" onerror="this.remove();this.parentNode.textContent='SB'"></div><div><div class="mname">Su Been Ahn</div><div class="mrole">M.S. Student</div><div class="mdesc">B.Sc., Plant &amp; Food Engineering, Sangmyung University (2025)</div></div></div>
         <div class="mcard"><div class="avatar"><img src="members-chanwoo-jung.jpg" alt="Chan-Woo Jung" onerror="this.remove();this.parentNode.textContent='CW'"></div><div><div class="mname">Chan-Woo Jung</div><div class="mrole">Ph.D. Student</div><div class="mdesc">M.Sc., Industrial Engineering, KNU (2012)<br>Deputy Manager, K-water</div></div></div>
-        <div class="mcard"><div class="avatar">TW</div><div><div class="mname">Tae-Won Kwak</div><div class="mrole">Ph.D. Student</div><div class="mdesc">M.Sc., Life Sciences, KNU (2009)<br>Senior Researcher, Gyeongbuk Technopark</div></div></div>
+        <div class="mcard"><div class="avatar"><img src="members-taewon-kwak.jpg" alt="Tae-Won Kwak" onerror="this.remove();this.parentNode.textContent='TW'"></div><div><div class="mname">Tae-Won Kwak</div><div class="mrole">Ph.D. Student</div><div class="mdesc">M.Sc., Life Sciences, KNU (2009)<br>Senior Researcher, Gyeongbuk Technopark</div></div></div>
       </div>
 
       <div class="mem-group">Undergraduate Researchers</div>
@@ -1147,6 +1164,7 @@ size();const opgRO=new ResizeObserver(()=>{size();if(reduce)frame(performance.no
 }
 }
 </script>
+<!-- Recruit popup (currently OFF, see POPUP_ON below) -->
 <div id="recruit-pop" class="rp" role="dialog" aria-modal="true" aria-label="MPBL 연구생 모집" hidden>
   <div class="rp-box">
     <button class="rp-x" type="button" aria-label="Close">&times;</button>
@@ -1172,10 +1190,11 @@ size();const opgRO=new ResizeObserver(()=>{size();if(reduce)frame(performance.no
 </style>
 <script>
 {
+const POPUP_ON=false; // 팝업을 다시 켜려면 true로 바꾸기
 const pop=document.getElementById("recruit-pop"),KEY="mpblRecruitHideUntil";
 let until=0;try{until=+localStorage.getItem(KEY)||0;}catch(e){}
 const close=()=>{pop.hidden=true;};
-if(Date.now()>until) pop.hidden=false;
+if(POPUP_ON&&Date.now()>until) pop.hidden=false;
 pop.addEventListener("click",e=>{if(e.target===pop||e.target.closest(".rp-x,.rp-close,[data-tab]"))close();});
 pop.querySelector(".rp-today").addEventListener("click",()=>{try{const d=new Date();d.setHours(24,0,0,0);localStorage.setItem(KEY,d.getTime());}catch(e){}close();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
