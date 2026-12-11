@@ -31,7 +31,7 @@
   header.nav{position:sticky;top:0;z-index:50;background:rgba(11,36,84,.96);backdrop-filter:blur(12px);color:#eef5ff}
   .nav-inner{display:flex;align-items:center;justify-content:space-between;height:78px;gap:16px}
   .logo{display:flex;align-items:center;gap:13px;cursor:pointer;font-weight:900;font-size:21px;letter-spacing:-.01em;color:#fff}
-  .logo .mono{width:52px;height:52px;border-radius:50%;background:#fff;padding:3px;display:block}
+  .logo .mono{width:auto;height:68px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
   .logo small{display:block;font-size:13px;font-weight:600;color:#cbdaf0;letter-spacing:.01em;line-height:1.3}
   .nav-links{display:flex;gap:2px}
   .tab-btn{color:#e3ecf9;font-size:16.5px;font-weight:700;background:none;border:0;cursor:pointer;padding:10px 14px;border-radius:8px;font-family:inherit;transition:.2s;position:relative}
@@ -85,6 +85,10 @@
   body:not(.on-home) .hero{display:none}
   .page-head{background:var(--bg-tint);border-bottom:1px solid var(--line);padding:40px 0 34px}
   body.on-home .page-head{display:none}
+  .page-head .wrap{position:relative}
+  .ph-char{display:none;position:absolute;right:24px;top:50%;transform:translateY(-50%);height:128px;width:auto}
+  body[data-tab]:not([data-tab="home"]) .ph-char{display:block}
+  @media(max-width:700px){.ph-char{height:84px!important;right:10px!important}}
 
   /* HOME blocks */
   .home-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px}
@@ -155,6 +159,9 @@
   .mem-group:first-of-type{margin-top:26px}
   .pi-card{display:grid;grid-template-columns:170px minmax(0,1fr);gap:32px;padding:30px;border-radius:20px;background:linear-gradient(135deg,var(--bg-tint),#fff);border:1px solid var(--line)}
   .avatar{border-radius:18px;overflow:hidden;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--deep-2),var(--sky))}
+  .pi-card{position:relative}
+  .pi-char{position:absolute;top:30px;right:30px;height:200px;width:auto;pointer-events:none}
+  @media(max-width:860px){.pi-char{height:110px;top:14px;right:14px}}
   .pi-card .avatar{width:170px;height:200px;font-size:44px}
   .pi-card h3{font-size:30px;font-weight:900;letter-spacing:-.02em}
   .pi-card .ko{font-size:15px;color:var(--muted);font-weight:600;margin-left:8px}
@@ -249,7 +256,7 @@
 <body class="on-home">
 <header class="nav">
   <div class="wrap nav-inner">
-    <div class="logo" data-tab="home"><img class="mono" src="logo.png" alt="MPBL logo"><div>MPBL<small>Microalgae Physiology &amp; Biochemistry Lab</small></div></div>
+    <div class="logo" data-tab="home"><img class="mono" src="char-pi.png" alt="MPBL lab character"><div>MPBL<small>Microalgae Physiology &amp; Biochemistry Lab</small></div></div>
     <nav class="nav-links" id="menu">
       <button class="tab-btn active" data-tab="home">Home</button>
       <button class="tab-btn" data-tab="research">Research</button>
@@ -278,7 +285,7 @@
   </div>
 </section>
 
-<div class="page-head"><div class="wrap"><div class="eyebrow" id="ph-eyebrow"></div><h2 class="section-title" id="ph-title"></h2></div></div>
+<div class="page-head"><div class="wrap"><div class="eyebrow" id="ph-eyebrow"></div><h2 class="section-title" id="ph-title"></h2><img class="ph-char" src="char-research.png" alt="MPBL lab character"></div></div>
 
 <div class="panels">
   <div class="wrap">
@@ -379,6 +386,7 @@
     <section class="panel" id="members" data-eyebrow="People" data-title="Members">
       <div class="mem-group">Principal Investigator</div>
       <div class="pi-card">
+        <img class="pi-char" src="char-pi.png" alt="MPBL lab character">
         <div class="avatar"><img src="members-ji-won-hong.jpg" alt="Ji Won Hong" onerror="this.remove();this.parentNode.textContent='JWH'"></div>
         <div>
           <h3>Ji Won Hong, Ph.D.</h3>
@@ -486,7 +494,7 @@
   </div>
 </div>
 
-<footer><div class="wrap"><div>© 2026 Microalgae Physiology &amp; Biochemistry Lab, Kyungpook National University</div><div>R217, Biology Building, 80 Daehak-ro, Buk-gu, Daegu 41566</div></div></footer>
+<footer><div class="wrap"><div>© Microalgae Physiology &amp; Biochemistry Lab, Kyungpook National University</div><div>R217, Biology Building, 80 Daehak-ro, Buk-gu, Daegu 41566</div></div></footer>
 <script>
 const PUBS=[
 {
@@ -1070,10 +1078,13 @@ document.getElementById("home-pubs").innerHTML=PUBS.slice(0,5).map(p=>`<a class=
 renderNews();renderChips();renderPubs();
 
 const panels=document.querySelectorAll(".panel"),menu=document.getElementById("menu");
+const CHARS={};["research","members","publications","news","join","contact"].forEach(t=>{const i=new Image();i.src="char-"+t+".png";CHARS[t]=i;});
 function show(id){
   panels.forEach(p=>p.classList.toggle("active",p.id===id));
   document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
   document.body.classList.toggle("on-home",id==="home");
+  document.body.dataset.tab=id;
+  if(id!=="home"&&CHARS[id])document.querySelector(".ph-char").src=CHARS[id].src;
   const p=document.getElementById(id);
   document.getElementById("ph-eyebrow").textContent=p.dataset.eyebrow||"";
   document.getElementById("ph-title").textContent=p.dataset.title||"";
