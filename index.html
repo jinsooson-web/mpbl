@@ -38,7 +38,7 @@
   .tab-btn:hover{color:#fff;background:rgba(255,255,255,.08)}
   .tab-btn.active{color:#fff}
   .tab-btn.active::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:3px;border-radius:2px;background:var(--accent)}
-  .burger{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer;padding:14px 16px;margin:-14px -16px -14px 0;position:relative;z-index:2;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
   /* HERO */
   .hero{position:relative;overflow:hidden;background:linear-gradient(155deg,var(--deep) 0%,var(--deep-2) 70%,#14508f 100%);color:#eafcff;padding:84px 0 92px}
@@ -1093,7 +1093,7 @@ function show(id){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t){e.preventDefault();show(t.dataset.tab);}});
-document.getElementById("burger").addEventListener("click",()=>menu.classList.toggle("open"));
+document.getElementById("burger").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();menu.classList.toggle("open");});
 const h=location.hash.slice(1); if(h&&document.getElementById(h)) show(h);
 
 {
