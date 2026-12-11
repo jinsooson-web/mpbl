@@ -87,7 +87,7 @@
   body.on-home .page-head{display:none}
   .page-head .wrap{position:relative}
   .ph-char{display:none;position:absolute;right:24px;top:50%;transform:translateY(-50%);height:128px;width:auto}
-  body[data-tab]:not([data-tab="home"]) .ph-char{display:block}
+  body[data-page]:not([data-page="home"]) .ph-char{display:block}
   @media(max-width:700px){.ph-char{height:84px!important;right:10px!important}}
 
   /* HOME blocks */
@@ -1080,7 +1080,7 @@ function show(id){
   panels.forEach(p=>p.classList.toggle("active",p.id===id));
   document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
   document.body.classList.toggle("on-home",id==="home");
-  document.body.dataset.tab=id;
+  document.body.dataset.page=id;
   if(id!=="home"&&CHARS[id])document.querySelector(".ph-char").src=CHARS[id].src;
   const p=document.getElementById(id);
   document.getElementById("ph-eyebrow").textContent=p.dataset.eyebrow||"";
