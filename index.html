@@ -160,8 +160,6 @@
   .pi-card{display:grid;grid-template-columns:170px minmax(0,1fr);gap:32px;padding:30px;border-radius:20px;background:linear-gradient(135deg,var(--bg-tint),#fff);border:1px solid var(--line)}
   .avatar{border-radius:18px;overflow:hidden;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--deep-2),var(--sky))}
   .pi-card{position:relative}
-  .pi-char{position:absolute;top:30px;right:30px;height:200px;width:auto;pointer-events:none}
-  @media(max-width:860px){.pi-char{height:110px;top:14px;right:14px}}
   .pi-card .avatar{width:170px;height:200px;font-size:44px}
   .pi-card h3{font-size:30px;font-weight:900;letter-spacing:-.02em}
   .pi-card .ko{font-size:15px;color:var(--muted);font-weight:600;margin-left:8px}
@@ -386,7 +384,6 @@
     <section class="panel" id="members" data-eyebrow="People" data-title="Members">
       <div class="mem-group">Principal Investigator</div>
       <div class="pi-card">
-        <img class="pi-char" src="char-pi.png" alt="MPBL lab character">
         <div class="avatar"><img src="members-ji-won-hong.jpg" alt="Ji Won Hong" onerror="this.remove();this.parentNode.textContent='JWH'"></div>
         <div>
           <h3>Ji Won Hong, Ph.D.</h3>
