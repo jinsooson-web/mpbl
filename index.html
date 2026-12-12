@@ -1209,7 +1209,7 @@ if(location.hash){const top=()=>window.scrollTo(0,0);top();requestAnimationFrame
 {
 const cv=document.getElementById("opg"),cap=document.getElementById("opg-cap");
 if(cv&&cv.getContext){
-const ctx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ctx=cv.getContext("2d"),reduce=false; // always animate, even when the OS asks for reduced motion (JS request)
 let W=0,S=1;const rnd=(a,b)=>a+Math.random()*(b-a);
 function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;S=W/500;cv.width=W*d;cv.height=W*d;ctx.setTransform(d,0,0,d,0,0);}
 const parts=[];
