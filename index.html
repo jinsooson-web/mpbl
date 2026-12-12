@@ -65,6 +65,7 @@
   .pyear{border-left:4px solid var(--accent);padding-left:10px}
   .hero .eyebrow{color:#b4dc4a}
   .hero .eyebrow .knu{color:#E8262C;white-space:nowrap}
+  @media(max-width:600px){.hero .eyebrow .sep{display:none}.hero .eyebrow .knu{display:block;margin-top:8px}}
   .hero .eyebrow .knu img{height:22px;width:22px;vertical-align:-6px;margin-right:7px;border-radius:50%}
   .hero h1{font-size:clamp(30px,5vw,52px);font-weight:900;letter-spacing:-.03em;line-height:1.08}
   .hero h1 em{font-style:normal;background:linear-gradient(90deg,#9cd800,#00b4f0);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -143,7 +144,11 @@
   .ritem{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:34px 0;border-bottom:1px solid var(--line)}
   .ritem:last-child{border-bottom:0}
   .ritem.noside{grid-template-columns:1fr}
-  .ritem.figside{grid-template-columns:360px 1fr;align-items:start;row-gap:6px}
+  .ritem.figside{grid-template-columns:360px 1fr;align-items:center;row-gap:6px;column-gap:36px}
+  #research .ritem p,#research .section-sub{hyphens:manual;-webkit-hyphens:manual}
+  @media(min-width:1181px){#research .ritem p,#research .section-sub{text-align:justify;text-justify:inter-word}}
+  .ritem.figside p{max-width:none}
+  .ritem.figside p:last-child{margin-bottom:0}
   .ritem.figside h4{grid-column:1/-1;margin-bottom:8px}
   .ritem.figside .rfig{margin:0}
   @media(max-width:860px){.ritem.figside{grid-template-columns:1fr}.ritem.figside .rfig{max-width:440px}}
@@ -305,7 +310,7 @@
 <section class="hero">
   <div class="wrap hero-inner">
     <div>
-      <div class="eyebrow">Dept. of Biology · <span class="knu"><img src="knu-logo.png" alt="Kyungpook National University logo">Kyungpook National University</span></div>
+      <div class="eyebrow">Dept. of Biology<span class="sep"> · </span><span class="knu"><img src="knu-logo.png" alt="Kyungpook National University logo">Kyungpook National University</span></div>
       <h1>Microalgae <em>Physiology</em><br>&amp; <em>Biochemistry</em> Lab</h1>
       <p class="lead">We harness diverse microbes, from prokaryotes such as bacteria and cyanobacteria to eukaryotes such as microalgae and fungi, to meet the agricultural and environmental challenges of a changing future.</p>
       <div class="hero-ctas">
@@ -337,8 +342,8 @@
     </section>
 
     <!-- RESEARCH -->
-    <section class="panel" id="research" data-eyebrow="Research" data-title="Research Themes">
-      <p class="section-sub wide">We harness diverse microbes, from prokaryotes such as bacteria and cyanobacteria to eukaryotes such as microalgae and fungi, to meet the agricultural and environmental challenges of a changing future. Our lab runs its own high-performance bioinformatics workstation, so we can draw on NCBI and other public databases and carry out whole-genome, microbiome, and transcriptome analyses in house.</p>
+    <section class="panel" id="research" lang="en" data-eyebrow="Research" data-title="Research Themes">
+      <p class="section-sub wide">We har&shy;ness diverse microbes, from prokary&shy;otes such as bac&shy;te&shy;ria and cyanobac&shy;te&shy;ria to eukary&shy;otes such as microal&shy;gae and fungi, to meet the agri&shy;cul&shy;tural and envi&shy;ron&shy;men&shy;tal chal&shy;lenges of a chang&shy;ing future. Our lab runs its own high-per&shy;for&shy;mance bioin&shy;for&shy;mat&shy;ics work&shy;sta&shy;tion, so we can draw on NCBI and other public data&shy;bases and carry out whole-genome, micro&shy;biome, and tran&shy;scrip&shy;tome analy&shy;ses directly in our lab&shy;o&shy;ra&shy;tory.</p>
       <figure class="data-fig"><img src="research-data-analysis.jpg" alt="In-house data analysis: microbiome, whole-genome sequencing, and transcriptome" loading="lazy"></figure>
       <h3 class="r-group"><span class="rg-dot"></span>Algal Research</h3>
       <div class="r-list">
@@ -346,28 +351,28 @@
           <h4>Oxygenic Photogranules</h4>
           <figure class="rfig"><img src="research-opg.jpg" alt="Oxygenic photogranules in a Petri dish" loading="lazy"></figure>
           <div>
-          <p>Oxygenic photogranules (OPG) are self-assembled aggregates of microalgae and bacteria. They settle well, adsorb pollutants onto extracellular polymeric substances, and supply oxygen through photosynthesis.</p>
-          <p>We collect OPGs from a variety of wastewater treatment plants and use microbiome analysis to characterize their microbial composition, selecting granules that form especially well and show outstanding water-purification performance. From these granules we isolate microalgae and bacteria, assemble synthetic communities, and use metatranscriptomics to uncover how the algae and bacteria interact. Building on this, we add microbes that degrade PPCPs and plastics or remove heavy metals, designing functional OPGs tailored to specific pollutants.</p></div>
+          <p>Oxy&shy;genic pho&shy;togran&shy;ules (OPG) are self-assem&shy;bled aggre&shy;gates of microal&shy;gae and bac&shy;te&shy;ria. They settle well, adsorb pol&shy;lu&shy;tants onto extra&shy;cel&shy;lu&shy;lar poly&shy;meric sub&shy;stances, and supply oxygen through pho&shy;to&shy;syn&shy;the&shy;sis.</p>
+          <p>We col&shy;lect OPGs from a vari&shy;ety of waste&shy;water treat&shy;ment plants and use micro&shy;biome anal&shy;y&shy;sis to char&shy;ac&shy;ter&shy;ize their micro&shy;bial com&shy;po&shy;si&shy;tion, select&shy;ing gran&shy;ules that form espe&shy;cially well and show out&shy;stand&shy;ing water-purifi&shy;ca&shy;tion per&shy;for&shy;mance. From these gran&shy;ules we iso&shy;late microal&shy;gae and bac&shy;te&shy;ria, assem&shy;ble syn&shy;thetic com&shy;mu&shy;ni&shy;ties, and use meta&shy;tran&shy;scrip&shy;tomics to uncover how the algae and bac&shy;te&shy;ria inter&shy;act. Build&shy;ing on this, we add microbes that degrade PPCPs and plas&shy;tics or remove heavy metals, design&shy;ing func&shy;tional OPGs tai&shy;lored to spe&shy;cific pol&shy;lu&shy;tants.</p></div>
         </article>
         <article class="ritem noside figside">
           <h4>Algal Carbon Capture: Biomineralization and Blue Carbon</h4>
           <figure class="rfig"><img src="research-madcap.jpg" alt="SEM image of MadCAP" loading="lazy"></figure>
           <div>
-          <p>Algae offer two complementary routes to lock away atmospheric CO₂. In MadCAP (Microalgae-driven Calcium carbonate And biomass Production), marine and freshwater microalgae drive calcium carbonate precipitation alongside biomass growth, and the resulting carbonate can serve as a sustainable material for eco-friendly construction, carbon storage, and functional bioproducts.</p>
-          <p>In our blue carbon research, we use diverse algal resources to capture and store CO₂ and trace carbon pathways within algal systems to understand sequestration dynamics, while converting the biomass into energy and high-value products.</p></div>
+          <p>Algae offer two com&shy;ple&shy;men&shy;tary routes to lock away atmo&shy;spheric CO₂. In MadCAP (Microal&shy;gae-driven Cal&shy;cium car&shy;bon&shy;ate And biomass Pro&shy;duc&shy;tion), marine and fresh&shy;wa&shy;ter microal&shy;gae drive cal&shy;cium car&shy;bon&shy;ate pre&shy;cip&shy;i&shy;ta&shy;tion along&shy;side biomass growth, and the result&shy;ing car&shy;bon&shy;ate can serve as a sus&shy;tain&shy;able mate&shy;rial for eco-friendly con&shy;struc&shy;tion, carbon stor&shy;age, and func&shy;tional bio&shy;prod&shy;ucts.</p>
+          <p>In our blue carbon re&shy;search, we use diverse algal re&shy;sources to cap&shy;ture and store CO₂ and trace carbon path&shy;ways within algal sys&shy;tems to under&shy;stand seques&shy;tra&shy;tion dynam&shy;ics, while con&shy;vert&shy;ing the biomass into energy and high-value prod&shy;ucts.</p></div>
         </article>
         <article class="ritem noside figside">
           <h4>Upcycling Algal Waste Biomass into Edible Insects</h4>
           <figure class="rfig"><img src="research-insects.jpg" alt="Mealworms fed with spirulina residue, with applications in postoperative recovery and frass fertilizer" loading="lazy"></figure>
           <div>
-          <p><i>Spirulina</i> is produced in growing volumes to meet the demand for phycocyanin, a natural blue pigment, but the biomass left after pigment extraction remains a disposal problem. Because this residue is rich in protein, we use it as feed for the mealworm <i>Tenebrio molitor</i> and the two-spotted cricket <i>Gryllus bimaculatus</i>.</p>
-          <p>Our goal is to turn algal waste into high-protein edible insects and to develop edible insects that carry new, de novo useful compounds derived from their algal diet.</p></div>
+          <p><i>Spir&shy;ulina</i> is pro&shy;duced in grow&shy;ing vol&shy;umes to meet the demand for phy&shy;co&shy;cyanin, a nat&shy;u&shy;ral blue pig&shy;ment, but the biomass left after pig&shy;ment extrac&shy;tion remains a dis&shy;posal prob&shy;lem. Because this residue is rich in pro&shy;tein, we use it as feed for the meal&shy;worm <i>Tene&shy;brio moli&shy;tor</i> and the two-spot&shy;ted cricket <i>Gryl&shy;lus bimac&shy;u&shy;la&shy;tus</i>.</p>
+          <p>Our goal is to turn algal waste into high-pro&shy;tein edible insects and to develop edible insects that carry new, de novo useful com&shy;pounds derived from their algal diet.</p></div>
         </article>
         <article class="ritem noside figside">
           <h4>Biomass Valorization and Microcystin Removal</h4>
           <figure class="rfig"><img src="research-biomass.jpg" alt="Microalgal culture, light micrograph of green algal cells, and TEM image of a cell" loading="lazy"></figure>
           <div>
-          <p>We harvest bloom-forming cyanobacteria, mainly <i>Microcystis</i> spp., to remove microcystins that threaten ecosystems and public health, and convert the harvested biomass into renewable energy carriers. This approach supports both harmful algal bloom management and bioenergy production.</p></div>
+          <p>We har&shy;vest bloom-form&shy;ing cyanobac&shy;te&shy;ria, mainly <i>Micro&shy;cys&shy;tis</i> spp., to remove micro&shy;cystins that threat&shy;en ecosys&shy;tems and public health, and con&shy;vert the har&shy;vested biomass into renew&shy;able energy car&shy;ri&shy;ers. This ap&shy;proach sup&shy;ports both harm&shy;ful algal bloom man&shy;age&shy;ment and bioen&shy;ergy pro&shy;duc&shy;tion.</p></div>
         </article>
       </div>
       <h3 class="r-group env"><span class="rg-dot"></span>Environmental Research</h3>
@@ -376,23 +381,23 @@
           <h4>Microbial Enzymes for Oxidizing Plastics and Bioplastics</h4>
           <figure class="rfig"><img src="research-plastic.jpg" alt="Illustration of microbial enzymatic oxidation of polyethylene" loading="lazy"></figure>
           <div>
-          <p>A plastic product takes about five seconds to make, is used for five minutes, and can take five hundred years to break down. Bioplastics were developed as an alternative, but they too degrade only under specific conditions. Microbes carry enzymes that can oxidize such persistent materials, yet this research is still at an early stage.</p>
-          <p>Through microbiome analysis, transcriptomics, and heterologous expression, we discover microbial enzymes that oxidize conventional plastics such as polyethylene (PE) and polystyrene (PS), and bioplastics such as PBAT, PLA, and PCL.</p></div>
+          <p>A plas&shy;tic prod&shy;uct takes about five sec&shy;onds to make, is used for five min&shy;utes, and can take five hun&shy;dred years to break down. Bio&shy;plas&shy;tics were devel&shy;oped as an alter&shy;na&shy;tive, but they too degrade only under spe&shy;cific con&shy;di&shy;tions. Microbes carry enzymes that can oxi&shy;dize such per&shy;sis&shy;tent mate&shy;ri&shy;als, yet this re&shy;search is still at an early stage.</p>
+          <p>Through micro&shy;biome anal&shy;y&shy;sis, tran&shy;scrip&shy;tomics, and het&shy;erol&shy;o&shy;gous expres&shy;sion, we dis&shy;cover micro&shy;bial enzymes that oxi&shy;dize con&shy;ven&shy;tional plas&shy;tics such as poly&shy;eth&shy;yl&shy;ene (PE) and poly&shy;styrene (PS), and bio&shy;plas&shy;tics such as PBAT, PLA, and PCL.</p></div>
         </article>
         <article class="ritem noside figside">
           <h4>Discovery of Novel Microbial Resources</h4>
           <figure class="rfig"><img src="research-novel.jpg" alt="SEM and TEM images of novel bacterial isolates" loading="lazy"></figure>
           <div>
-          <p>Only a small fraction of the microbes on Earth has been described, and each unrecorded species is a potential source of new enzymes, metabolites, and ecological functions. We isolate bacteria and fungi from unique and extreme habitats, including oceanic islands such as Dokdo and Jeju, coastal dunes, wetlands, and polar regions, and identify and report novel species through polyphasic taxonomy that combines genomic, phylogenetic, morphological, and physiological analyses.</p>
-          <p>We also sequence the whole genomes of these isolates to uncover their functional genes, metabolic pathways, and biosynthetic gene clusters, revealing the genetic basis of their ecological roles and biotechnological potential.</p>
-          <p>These efforts expand the catalogue of biodiversity, secure national biological resources, and provide strains that can be developed for agricultural, environmental, and industrial use.</p></div>
+          <p>Only a small frac&shy;tion of the microbes on Earth has been de&shy;scribed, and each un&shy;re&shy;cord&shy;ed species is a poten&shy;tial source of new enzymes, metab&shy;o&shy;lites, and eco&shy;log&shy;i&shy;cal func&shy;tions. We iso&shy;late bac&shy;te&shy;ria and fungi from unique and extreme habi&shy;tats, includ&shy;ing oceanic islands such as Dokdo and Jeju, coastal dunes, wet&shy;lands, and polar regions, and iden&shy;tify and report novel species through polypha&shy;sic tax&shy;on&shy;omy that com&shy;bines genomic, phy&shy;lo&shy;ge&shy;netic, mor&shy;pho&shy;log&shy;i&shy;cal, and phys&shy;i&shy;o&shy;log&shy;i&shy;cal analy&shy;ses.</p>
+          <p>We also se&shy;quence the whole genomes of these iso&shy;lates to uncover their func&shy;tional genes, meta&shy;bolic path&shy;ways, and biosyn&shy;thetic gene clus&shy;ters, reveal&shy;ing the genetic basis of their eco&shy;log&shy;i&shy;cal roles and biotech&shy;no&shy;log&shy;i&shy;cal poten&shy;tial.</p>
+          <p>These efforts expand the cat&shy;a&shy;logue of bio&shy;di&shy;ver&shy;sity, secure na&shy;tion&shy;al bio&shy;log&shy;i&shy;cal re&shy;sources, and pro&shy;vide strains that can be devel&shy;oped for agri&shy;cul&shy;tural, envi&shy;ron&shy;men&shy;tal, and indus&shy;trial use.</p></div>
         </article>
         <article class="ritem noside figside">
           <h4>Microbiome-Based Conservation of Mural Paintings</h4>
           <figure class="rfig"><img src="research-mural.jpg" alt="Microbial deterioration on mural paintings" loading="lazy"></figure>
           <div>
-          <p>Mural paintings are made on lime plaster, which is strongly alkaline at first. Over long periods it reacts with carbon dioxide in the air and gradually approaches a neutral pH. Once the pH drops, fungi and bacteria colonize the wall more easily, and their hyphae, organic acids, and pigments penetrate and stain the paint layer, slowly damaging the mural.</p>
-          <p>Using microbiome analysis, we compare the microbial communities of damaged and well-preserved areas to distinguish microbes that harm murals from those that protect them. Building on this, we discover beneficial microbes that suppress harmful fungi or deposit calcium carbonate to strengthen the wall, and develop eco-friendly conservation technologies that can replace chemical treatments.</p></div>
+          <p>Mural paint&shy;ings are made on lime plas&shy;ter, which is strongly alka&shy;line at first. Over long peri&shy;ods it reacts with carbon diox&shy;ide in the air and grad&shy;u&shy;ally ap&shy;proach&shy;es a neu&shy;tral pH. Once the pH drops, fungi and bac&shy;te&shy;ria col&shy;o&shy;nize the wall more easily, and their hyphae, organic acids, and pig&shy;ments pen&shy;e&shy;trate and stain the paint layer, slowly dam&shy;ag&shy;ing the mural.</p>
+          <p>Using micro&shy;biome anal&shy;y&shy;sis, we com&shy;pare the micro&shy;bial com&shy;mu&shy;ni&shy;ties of dam&shy;aged and well-pre&shy;served areas to dis&shy;tin&shy;guish microbes that harm murals from those that pro&shy;tect them. Build&shy;ing on this, we dis&shy;cover ben&shy;e&shy;fi&shy;cial microbes that sup&shy;press harm&shy;ful fungi or deposit cal&shy;cium car&shy;bon&shy;ate to strength&shy;en the wall, and develop eco-friendly con&shy;ser&shy;va&shy;tion tech&shy;nolo&shy;gies that can replace chem&shy;i&shy;cal treat&shy;ments.</p></div>
         </article>
       </div>
       <h3 class="r-group plant"><span class="rg-dot"></span>Plant Research</h3>
@@ -401,15 +406,15 @@
           <h4>Plant–Microbiome Interactions under Stress</h4>
           <figure class="rfig"><img src="research-plant-microbiome.png" alt="Plant with beneficial microbiome versus control under drought stress" loading="lazy"></figure>
           <div>
-          <p>Because plants cannot move, they rely on interactions with the microbes around them to survive. As global warming accelerates, plants face increasingly frequent and severe abiotic and biotic stresses. Under such stress, plants send out a "cry for help" and recruit beneficial microbes from their surroundings. These recruited microbes induce systemic resistance in the plant and strengthen its immunity against a wide range of stresses.</p>
-          <p>Using multi-omics approaches, including transcriptomics, microbiome analysis, and metabolomics, we decipher the communication networks between plants and their microbiomes, aiming to help plants cope with a changing climate.</p></div>
+          <p>Because plants cannot move, they rely on inter&shy;ac&shy;tions with the microbes around them to sur&shy;vive. As global warm&shy;ing accel&shy;er&shy;ates, plants face increas&shy;ingly fre&shy;quent and severe abi&shy;otic and biotic stresses. Under such stress, plants send out a "cry for help" and recruit ben&shy;e&shy;fi&shy;cial microbes from their sur&shy;round&shy;ings. These re&shy;cruit&shy;ed microbes induce sys&shy;temic resis&shy;tance in the plant and strength&shy;en its immu&shy;nity against a wide range of stresses.</p>
+          <p>Using multi-omics ap&shy;proach&shy;es, includ&shy;ing tran&shy;scrip&shy;tomics, micro&shy;biome anal&shy;y&shy;sis, and meta&shy;bo&shy;lom&shy;ics, we deci&shy;pher the com&shy;mu&shy;ni&shy;ca&shy;tion net&shy;works between plants and their micro&shy;biomes, aiming to help plants cope with a chang&shy;ing cli&shy;mate.</p></div>
         </article>
         <article class="ritem noside figside">
           <h4>Microbial Restoration of Endangered Plants</h4>
           <figure class="rfig"><img src="research-korean-fir-circles.png" alt="Root-associated fungal genera of Korean fir grouped by phylum" loading="lazy"></figure>
           <div>
-          <p>The Korean fir (<i>Abies koreana</i>) is a conifer endemic to Korea that grows naturally on the high mountains of Jirisan and Hallasan. Its populations have been declining rapidly as the climate warms, and it is now listed as an endangered species.</p>
-          <p>We compare the root-associated fungal and bacterial communities of living and dead trees and examine how they relate to soil properties and topography in native habitats. Building on these findings, we aim to discover beneficial microbes that support the survival and regeneration of the Korean fir and to develop microbe-based strategies for restoring endangered plants.</p></div>
+          <p>The Korean fir (<i>Abies kore&shy;ana</i>) is a conifer endemic to Korea that grows nat&shy;u&shy;rally on the high moun&shy;tains of Jirisan and Hal&shy;lasan. Its pop&shy;u&shy;la&shy;tions have been declin&shy;ing rapidly as the cli&shy;mate warms, and it is now listed as an endan&shy;gered species.</p>
+          <p>We com&shy;pare the root-asso&shy;ci&shy;ated fungal and bac&shy;te&shy;rial com&shy;mu&shy;ni&shy;ties of living and dead trees and exam&shy;ine how they relate to soil prop&shy;er&shy;ties and topog&shy;ra&shy;phy in native habi&shy;tats. Build&shy;ing on these find&shy;ings, we aim to dis&shy;cover ben&shy;e&shy;fi&shy;cial microbes that sup&shy;port the sur&shy;vival and regen&shy;er&shy;a&shy;tion of the Korean fir and to develop microbe-based strate&shy;gies for restor&shy;ing endan&shy;gered plants.</p></div>
         </article>
       </div>
     </section>
@@ -1096,7 +1101,8 @@ const NEWS=[
   {d:"2025.09",tag:"Member",t:"Su Been Ahn joined the lab as an M.S. student"}
 ];
 function renderNews(){
-  const row=n=>`<div class="news-row"><div class="d">${n.d}</div><div><span class="n-tag ${n.tag.toLowerCase()}">${n.tag}</span>${n.t}</div></div>`;
+  const nw=t=>t.replace(/\b[A-Z][a-z]+-[A-Z][a-z]+(?: [A-Z][a-z]+)?/g,m=>`<span style="white-space:nowrap">${m}</span>`);
+  const row=n=>`<div class="news-row"><div class="d">${n.d}</div><div><span class="n-tag ${n.tag.toLowerCase()}">${n.tag}</span>${nw(n.t)}</div></div>`;
   document.getElementById("news-list").innerHTML=NEWS.map(row).join("");
   document.getElementById("home-news").innerHTML=NEWS.slice(0,5).map(row).join("");
 }
@@ -1169,7 +1175,10 @@ function show(id){
 }
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t){e.preventDefault();show(t.dataset.tab);}});
 document.getElementById("burger").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();menu.classList.toggle("open");});
+if("scrollRestoration" in history)history.scrollRestoration="manual";
 const h=location.hash.slice(1); if(h&&document.getElementById(h)) show(h);
+/* opening a link like /#home must not jump down to the section: always start at the top */
+if(location.hash){const top=()=>window.scrollTo(0,0);top();requestAnimationFrame(top);window.addEventListener("load",()=>{top();setTimeout(top,60);});}
 
 {
 const cv=document.getElementById("opg"),cap=document.getElementById("opg-cap");
