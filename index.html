@@ -34,6 +34,9 @@
   .logo .mono{width:auto;height:68px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
   .logo small{display:block;font-size:13px;font-weight:600;color:#cbdaf0;letter-spacing:.01em;line-height:1.3}
   .nav-links{display:flex;gap:2px}
+  .tab-btn{white-space:nowrap}
+  @media(min-width:1181px){.logo small{white-space:nowrap}}
+  @media(max-width:1320px){.tab-btn{padding:10px 10px;font-size:16px}}
   .tab-btn{color:#e3ecf9;font-size:16.5px;font-weight:700;background:none;border:0;cursor:pointer;padding:10px 14px;border-radius:8px;font-family:inherit;transition:.2s;position:relative}
   .tab-btn:hover{color:#fff;background:rgba(255,255,255,.08)}
   .tab-btn.active{color:#fff}
@@ -203,6 +206,34 @@
   .chips{display:flex;gap:6px;flex-wrap:wrap}
   .chip{font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;font-family:inherit}
   .chip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+  .gal-feed{max-width:680px;margin:26px auto 0}
+  .gal-feed .gal-chips{margin:0 0 22px}
+  .gal-grid{display:flex;flex-direction:column;gap:34px}
+  .fp{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(11,36,84,.07)}
+  .fp-head{display:flex;align-items:center;gap:12px;padding:14px 18px}
+  .fp-av{width:42px;height:42px;border-radius:50%;background:var(--bg-tint);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+  .fp-av img{width:34px;height:34px;object-fit:contain}
+  .fp-who{font-weight:900;font-size:15px;color:var(--text);line-height:1.2}
+  .fp-who small{display:block;font-weight:600;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .fp-img{display:block;width:100%;height:auto;background:var(--bg-soft);cursor:zoom-in}
+  .fp-cap{padding:16px 20px 20px;font-size:15px;line-height:1.6;color:var(--text)}
+  .fp-cap .ft{font-weight:900;font-size:17px;display:block;margin-bottom:4px}
+  .fp-cap .fx{color:#33425c}
+  .fp-cap .fc{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;color:var(--brand);background:var(--bg-soft);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+  .fp.empty .fp-img{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#9bb3ba;font-weight:800;font-size:14px;letter-spacing:.06em;cursor:default}
+  @media(max-width:600px){.gal-feed{margin-top:18px}.gal-grid{gap:22px}.fp{border-radius:14px}.fp-head{padding:11px 14px}.fp-cap{padding:13px 15px 16px;font-size:14.5px}.fp-cap .ft{font-size:16px}}
+  .lb{position:fixed;inset:0;z-index:998;background:rgba(6,16,36,.92);display:flex;align-items:center;justify-content:center;padding:56px 64px}
+  .lb[hidden]{display:none}
+  .lb figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center}
+  .lb img{max-width:100%;max-height:calc(100vh - 170px);border-radius:10px;display:block}
+  .lb figcaption{color:#e6eefb;text-align:center;margin-top:14px;font-weight:700;font-size:15px}
+  .lb figcaption small{display:block;color:#9fb2cf;font-weight:600;font-size:12.5px;margin-top:3px}
+  .lb button{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;width:46px;height:46px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer;touch-action:manipulation}
+  .lb button:hover{background:rgba(255,255,255,.24)}
+  .lb .lb-x{top:14px;right:14px}
+  .lb .lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+  .lb .lb-next{right:12px;top:50%;transform:translateY(-50%)}
+  @media(max-width:600px){.lb{padding:60px 10px}.lb .lb-prev,.lb .lb-next{top:auto;bottom:14px;transform:none}}
   .pub-count{font-size:13px;color:var(--muted);margin-top:14px}
   .pyear{font-size:20px;font-weight:900;color:var(--brand);margin:30px 0 6px}
   .pub{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -250,7 +281,7 @@
     .hero-logo{width:150px;height:150px;padding:10px}
     #opg{width:300px;height:300px}
   }
-  @media(max-width:1100px){.nav-links{display:none}.burger{display:block}.nav-links.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;background:var(--deep);padding:14px}.tab-btn{text-align:left}}
+  @media(max-width:1180px){.nav-links{display:none}.burger{display:block}.nav-links.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;background:var(--deep);padding:14px}.tab-btn{text-align:left}}
 </style>
 </head>
 <body class="on-home">
@@ -263,6 +294,7 @@
       <button class="tab-btn" data-tab="members">Members</button>
       <button class="tab-btn" data-tab="publications">Publications</button>
       <button class="tab-btn" data-tab="news">News</button>
+      <button class="tab-btn" data-tab="gallery">Gallery</button>
       <button class="tab-btn" data-tab="join">Join Us</button>
       <button class="tab-btn" data-tab="contact">Contact</button>
     </nav>
@@ -450,6 +482,14 @@
             <div id="news-list" style="margin-top:18px"></div>
     </section>
 
+    <section class="panel" id="gallery" data-eyebrow="Lab Life" data-title="Gallery">
+      <div class="gal-feed">
+        <p class="section-sub" style="margin:0 0 16px">Moments from the lab, field work, conferences and lab events.</p>
+        <div class="chips gal-chips" id="gal-chips"></div>
+        <div class="gal-grid" id="gal-grid"></div>
+      </div>
+    </section>
+
     <!-- JOIN -->
     <section class="panel" id="join" data-eyebrow="Opportunities" data-title="Join Us">
       <p class="section-sub">We are looking for creative, passionate, and dedicated future scientists who are curious about the natural world through the lens of microbes.</p>
@@ -491,6 +531,13 @@
     </section>
 
   </div>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-x" aria-label="Close">×</button>
+  <button class="lb-prev" aria-label="Previous photo">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-next" aria-label="Next photo">›</button>
 </div>
 
 <footer><div class="wrap"><div>© Microalgae Physiology &amp; Biochemistry Lab, Kyungpook National University</div><div>R217, Biology Building, 80 Daehak-ro, Buk-gu, Daegu 41566</div></div></footer>
@@ -1077,13 +1124,42 @@ document.getElementById("home-pubs").innerHTML=PUBS.slice(0,5).map(p=>`<a class=
 renderNews();renderChips();renderPubs();
 
 const panels=document.querySelectorAll(".panel"),menu=document.getElementById("menu");
-const CHARS={};["research","members","publications","news","join","contact"].forEach(t=>{const i=new Image();i.src="char-"+t+".png";CHARS[t]=i;});
+const CHARS={};["research","members","publications","news","gallery","join","contact"].forEach(t=>{const i=new Image();i.src="char-"+t+".png";CHARS[t]=i;});
+/* ===== Gallery =====
+   To add a photo, upload gallery-xxx.jpg to GitHub and add one line below.
+   cat must be one of GAL_CATS. Newest first. */
+const GAL_CATS=["Lab Life","Collaboration","Field Work","Conferences","Events"];
+const GALLERY=[
+  // {src:"gallery-example.jpg", cat:"Lab Life", title:"Lab dinner", date:"2026.12", text:"optional caption"},
+  {src:"gallery-2025-08-mabik.jpg", cat:"Collaboration", title:"Visit to MABIK with Dr. Nam Seon Kang", date:"2025.08.19"},
+];
+let galCat="All",galShown=[];
+function renderGallery(){
+  const cats=["All",...GAL_CATS.filter(c=>GALLERY.some(g=>g.cat===c))];
+  document.getElementById("gal-chips").innerHTML=GALLERY.length?cats.map(c=>`<button class="chip${c===galCat?" on":""}" data-c="${c}">${c}</button>`).join(""):"";
+  galShown=GALLERY.filter(g=>galCat==="All"||g.cat===galCat);
+  const grid=document.getElementById("gal-grid");
+  const head=g=>`<div class="fp-head"><div class="fp-av"><img src="char-pi.png" alt=""></div><div class="fp-who">MPBL<small>${[g.cat,g.date].filter(Boolean).join(" · ")}</small></div></div>`;
+  if(!GALLERY.length){grid.innerHTML=`<article class="fp empty">${head({cat:"Gallery"})}<div class="fp-img">PHOTO COMING SOON</div><div class="fp-cap">&nbsp;</div></article>`;return;}
+  grid.innerHTML=galShown.map((g,i)=>`<article class="fp">${head(g)}<img class="fp-img" data-i="${i}" src="${g.src}" alt="${g.title||""}" loading="lazy"><div class="fp-cap"><span class="ft">${g.title||""}</span>${g.text?`<span class="fx">${g.text}</span>`:""}</div></article>`).join("");
+}
+document.getElementById("gal-chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;galCat=b.dataset.c;renderGallery();});
+const lb=document.getElementById("lb");let lbI=0;
+function lbShow(i){if(!galShown.length)return;lbI=(i+galShown.length)%galShown.length;const g=galShown[lbI];const im=document.getElementById("lb-img");im.src=g.src;im.alt=g.title||"";document.getElementById("lb-cap").innerHTML=(g.title||"")+`<small>${[g.cat,g.date].filter(Boolean).join(" · ")}</small>`;lb.querySelectorAll(".lb-prev,.lb-next").forEach(b=>b.hidden=galShown.length<2);lb.hidden=false;document.body.style.overflow="hidden";}
+function lbClose(){lb.hidden=true;document.body.style.overflow="";}
+document.getElementById("gal-grid").addEventListener("click",e=>{const f=e.target.closest(".fp-img[data-i]");if(f)lbShow(+f.dataset.i);});
+lb.addEventListener("click",e=>{if(e.target.closest(".lb-prev"))lbShow(lbI-1);else if(e.target.closest(".lb-next"))lbShow(lbI+1);else if(e.target===lb||e.target.closest(".lb-x"))lbClose();});
+document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")lbClose();if(e.key==="ArrowLeft")lbShow(lbI-1);if(e.key==="ArrowRight")lbShow(lbI+1);});
+{let x0=null;lb.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;},{passive:true});lb.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)lbShow(lbI+(dx<0?1:-1));x0=null;});}
+renderGallery();
+
 function show(id){
   panels.forEach(p=>p.classList.toggle("active",p.id===id));
   document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
   document.body.classList.toggle("on-home",id==="home");
   document.body.dataset.page=id;
-  if(id!=="home"&&CHARS[id])document.querySelector(".ph-char").src=CHARS[id].src;
+  const phc=document.querySelector(".ph-char");phc.style.visibility=CHARS[id]?"":"hidden";
+  if(id!=="home"&&CHARS[id])phc.src=CHARS[id].src;
   const p=document.getElementById(id);
   document.getElementById("ph-eyebrow").textContent=p.dataset.eyebrow||"";
   document.getElementById("ph-title").textContent=p.dataset.title||"";
